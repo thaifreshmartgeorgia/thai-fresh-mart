@@ -89,6 +89,7 @@ footer{background:#102b20;color:#e6f1e9;padding:32px 20px;text-align:center;lett
 <section class="promo-wrap"><div class="promo-panel"><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoFree">უფასო მიწოდება</span></div><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoFive">წინასწარ შეკვეთაზე 5 ₾/კგ ფასდაკლება</span></div><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoEight">ერთი სახეობის პროდუქტის 10 კგ ან მეტის შეკვეთის შემთხვევაში დამატებით 3 ₾/კგ ფასდაკლება</span></div></div></section>
 <main><div id="freshSection" class="catalog-layout"><div class="catalog-main"><div class="section-head"><div><h2 data-i18n="catalogTitle">პროდუქტების კატალოგი</h2><p data-i18n="catalogSub">აირჩიე პროდუქტები და მიუთითე სასურველი რაოდენობა.</p></div></div><div class="tools"><div class="filter-chips" role="group" aria-label="Product filters"><button class="filter-chip active" data-filter="all" onclick="setFilter('all')" data-i18n="filterAll">ყველა</button><button class="filter-chip" data-filter="fruit" onclick="setFilter('fruit')" data-i18n="filterFruit">ხილი</button><button class="filter-chip" data-filter="vegetable" onclick="setFilter('vegetable')" data-i18n="filterVeg">ბოსტნეული</button><button class="filter-chip" data-filter="culinary" onclick="setFilter('culinary')" data-i18n="filterCulinary">ხილი კულინარიისთვის</button></div><input id="search" placeholder="მოძებნე ქართულად ან ინგლისურად…" data-i18n-placeholder="search" oninput="filterProducts()"><span class="count" id="count"></span></div><div class="grid" id="grid"></div></div><aside class="checkout-rail"><div class="checkout-card"><div class="checkout-icon">✓</div><h3 data-i18n="checkoutTitle">შეკვეთის გაფორმება</h3><p data-i18n="checkoutText">შეაგროვე სასურველი პროდუქტები კალათაში და გამოგვიგზავნე შეკვეთის მოთხოვნა.</p><div class="checkout-stats"><span id="floatingCount">0 პროდუქტი</span><br><strong id="floatingWeight">0 კგ</strong></div><button onclick="openCart()" data-i18n="checkoutButton">შეკვეთის გაფორმება →</button></div></aside></div><section id="marketLanding" class="market-landing" style="display:none"><div class="market-hero"><span class="market-kicker">THAI MARKET · ASIAN GROCERY</span><h2 data-i18n="marketTitle">აზიური პროდუქტების მარკეტი</h2><p data-i18n="marketIntro">ტკბილეული, ჩიფსები, სოუსები, სანელებლები და სხვა აზიური პროდუქტები — ერთ სივრცეში.</p></div><div class="market-categories"><div>🍬 <strong data-i18n="marketSweets">ტკბილეული</strong></div><div>🥔 <strong data-i18n="marketChips">ჩიფსები და სნექები</strong></div><div>🥢 <strong data-i18n="marketSauces">სოუსები და სანელებლები</strong></div><div>🥤 <strong data-i18n="marketDrinks">სასმელები</strong></div><div>📦 <strong data-i18n="marketOther">სხვა აზიური პროდუქტები</strong></div></div><p class="market-soon" data-i18n="marketSoon">ამ განყოფილების კატალოგი მალე დაემატება.</p></section></main>
 <footer>THAI FRESH MART · FRESH PRODUCTS ONLY<br><small id="footerText">შეკვეთა მოთხოვნაა და საბოლოო დადასტურებას საჭიროებს.</small></footer>
+<div class="overlay" id="descriptionOverlay" onclick="if(event.target===this)closeDescription()"><div class="modal"><button class="close" onclick="closeDescription()">×</button><h2 id="descriptionTitle"></h2><p id="descriptionText" style="white-space:pre-wrap;line-height:1.7"></p></div></div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="modal"><button class="close" onclick="closeCart()">×</button><h2 data-i18n="orderList">შეკვეთის სია</h2><div id="cartLines"></div><p id="total"></p><h3 data-i18n="contact">საკონტაქტო ინფორმაცია</h3>
 <input id="company" placeholder="კომპანიის დასახელება" data-i18n-placeholder="company">
 <input id="idno" placeholder="საიდენტიფიკაციო კოდი" data-i18n-placeholder="idno">
@@ -100,7 +101,7 @@ footer{background:#102b20;color:#e6f1e9;padding:32px 20px;text-align:center;lett
 <div id="submitStatus" class="submit-status"></div>
 <p style="font-size:12px;color:#667"><span id="noticeText">შეკვეთის მოთხოვნა გაიგზავნება THAI FRESH MART-ში.</span></p></div></div>
 <script>
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxglKoWXTfpyKYVqXFMSvM7xqkBkOMsMEZVbHSraK8Jb-L7rHcUSqsjMeZRg_Pqf1TF/exec';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwW-fpZksfTJi7XUNVYrDk-gEEhI_vBIVtE11UJUR8iwViNM6Lco_fUFY3qAhReVrdiQ/exec';
 
 const FALLBACK_PRODUCTS=[
   {"en":"Balsam Pear","ka":"მომორდიკა","price":65,"image":"images/01.jpg","category":"vegetable","status":"PRE-ORDER"},
@@ -165,6 +166,7 @@ let products=[];
 let isLoadingProducts=true;
 let cart={};
 let draftQty={};
+let purchaseModes={};
 let lang='ka';
 let currentFilter='all';
 let currentMode='fresh';
@@ -226,11 +228,39 @@ function isCulinaryFruit(p){
   return ['Green Mango','Khiew Chavoey Mango','Green Papaya','Young Tamarind','Hog Plum'].includes(p.en);
 }
 
-function getEffectiveUnitPrice(p, qtyKg){
+function getEffectiveUnitPrice(p, qtyKg, mode){
   let price = Number(p.price) || 0;
-  if (Number(qtyKg) >= 10) price = Math.max(0, price - 3);
+  const purchaseMode = mode || 'preorder';
+  if (purchaseMode === 'preorder') {
+    price = Math.max(0, price - 5);
+    if (Number(qtyKg) >= 10) price = Math.max(0, price - 3);
+  }
   return Math.round(price * 100) / 100;
 }
+
+function getPurchaseMode(p){
+  const key = p.en || p.ka;
+  if (!purchaseModes[key]) purchaseModes[key] = String(p.status || '').toUpperCase() === 'AVAILABLE' ? 'local' : 'preorder';
+  if (String(p.status || '').toUpperCase() === 'OUT OF STOCK') purchaseModes[key] = 'preorder';
+  return purchaseModes[key];
+}
+function setPurchaseMode(key, mode){
+  const p = products.find(x => (x.en || x.ka) === key);
+  if (!p) return;
+  if (mode === 'local' && String(p.status || '').toUpperCase() === 'OUT OF STOCK') return;
+  purchaseModes[key] = mode === 'local' ? 'local' : 'preorder';
+  filterProducts();
+  if (document.getElementById('overlay').classList.contains('open')) renderCartModal();
+}
+function openDescription(key){
+  const p = products.find(x => (x.en || x.ka) === key); if (!p) return;
+  const title = lang === 'ka' ? (p.ka || p.en) : (p.en || p.ka);
+  const desc = lang === 'ka' ? (p.descriptionKa || p.descriptionEn || '') : (p.descriptionEn || p.descriptionKa || '');
+  document.getElementById('descriptionTitle').textContent = title;
+  document.getElementById('descriptionText').textContent = desc || (lang === 'ka' ? 'აღწერა ჯერ არ არის დამატებული.' : 'No description has been added yet.');
+  document.getElementById('descriptionOverlay').classList.add('open');
+}
+function closeDescription(){document.getElementById('descriptionOverlay').classList.remove('open');}
 
 function resolveProductImage(p){
   const img = String(p.image || '').trim();
@@ -312,10 +342,11 @@ function renderGrid(list){
     const draft = roundKg(draftQty[key] ?? 0.5);
     const inCartQty = roundKg(cart[key] || 0);
     const isOut = String(p.status || '').toUpperCase() === 'OUT OF STOCK';
+    const mode = getPurchaseMode(p);
 
     const title = lang === 'ka' ? (p.ka || p.en) : (p.en || p.ka);
     const sub = lang === 'ka' ? (p.en || '') : (p.ka || '');
-    const dispPrice = getEffectiveUnitPrice(p, inCartQty > 0 ? inCartQty : draft);
+    const dispPrice = getEffectiveUnitPrice(p, inCartQty > 0 ? inCartQty : draft, mode);
     const imgSrc = resolveProductImage(p);
 
     const kg = Math.floor(draft);
@@ -340,10 +371,15 @@ function renderGrid(list){
           </div>
 
           <span class="status">${escHtml(productStatusLabel(p))}</span>
+          <div class="purchase-modes" style="display:flex;gap:5px;width:100%;margin:4px 0 9px">
+            <button type="button" onclick="setPurchaseMode('${escHtml(key)}','local')" ${isOut ? 'disabled' : ''} style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='local'?'#173d32':'#ddd'};background:${mode==='local'?'#173d32':'#fff'};color:${mode==='local'?'#fff':'#445'};font-size:11px">${lang==='ka'?'ადგილზე შეძენა':'Local purchase'}</button>
+            <button type="button" onclick="setPurchaseMode('${escHtml(key)}','preorder')" style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='preorder'?'#173d32':'#ddd'};background:${mode==='preorder'?'#173d32':'#fff'};color:${mode==='preorder'?'#fff':'#445'};font-size:11px">${lang==='ka'?'წინასწარი შეკვეთა':'Pre-order'}</button>
+          </div>
+          <button type="button" onclick="openDescription('${escHtml(key)}')" style="background:transparent;color:var(--forest);border:1px solid #d8e1d8;border-radius:8px;padding:6px 10px;font-size:11px;margin-bottom:8px">${lang==='ka'?'აღწერა':'Description'}</button>
 
           <div class="add-row">
-            <button class="add-product ${draft > 0 && !isOut ? 'ready' : ''}"
-              ${isOut || draft <= 0 ? 'disabled' : ''}
+            <button class="add-product ${draft > 0 ? 'ready' : ''}"
+              ${draft <= 0 ? 'disabled' : ''}
               onclick="addDraftToCart('${escHtml(key)}')">
               <svg class="add-cart-icon" viewBox="0 0 24 24"
                    width="17" height="17" fill="none"
@@ -360,24 +396,24 @@ function renderGrid(list){
             <div class="product-units">
 
               <div class="unit-control">
-                <button type="button" ${isOut ? 'disabled' : ''}
+                <button type="button" 
                   onclick="stepDraft('${escHtml(key)}',-1)">−</button>
                 <div class="unit-value">
                   ${kg}
                   <span class="unit-label">${t('kg')}</span>
                 </div>
-                <button type="button" ${isOut ? 'disabled' : ''}
+                <button type="button" 
                   onclick="stepDraft('${escHtml(key)}',1)">+</button>
               </div>
 
               <div class="unit-control">
-                <button type="button" ${isOut ? 'disabled' : ''}
+                <button type="button" 
                   onclick="stepDraft('${escHtml(key)}',-0.1)">−</button>
                 <div class="unit-value">
                   ${grams}
                   <span class="unit-label">${t('g')}</span>
                 </div>
-                <button type="button" ${isOut ? 'disabled' : ''}
+                <button type="button" 
                   onclick="stepDraft('${escHtml(key)}',0.1)">+</button>
               </div>
 
@@ -426,12 +462,13 @@ function getCartSummary(){
     const q = roundKg(qtyKg);
     if (q <= 0) return;
     const prod = products.find(x=>x.en === enName) || {en:enName, ka:enName, price:0, status:'PRE-ORDER'};
-    const unitPrice = getEffectiveUnitPrice(prod, q);
+    const mode = purchaseModes[enName] || getPurchaseMode(prod);
+    const unitPrice = getEffectiveUnitPrice(prod, q, mode);
     const amount = Math.round(q * unitPrice * 100) / 100;
     totalKg = roundKg(totalKg + q);
     totalGel = Math.round((totalGel + amount) * 100) / 100;
     itemCount += 1;
-    lines.push({prod, qty:q, unitPrice, amount});
+    lines.push({prod, qty:q, unitPrice, amount, mode});
   });
   return {lines, totalKg, totalGel, itemCount};
 }
@@ -462,13 +499,13 @@ function renderCartModal(){
     document.getElementById('total').textContent = '';
     return;
   }
-  box.innerHTML = lines.map(({prod, qty, unitPrice, amount})=>{
+  box.innerHTML = lines.map(({prod, qty, unitPrice, amount, mode})=>{
     const name = lang === 'ka' ? (prod.ka || prod.en) : (prod.en || prod.ka);
     return `
       <div class="line">
         <div>
           <strong>${escHtml(name)}</strong><br>
-          <span style="font-size:12px;color:#68756e">${unitPrice.toFixed(2)} ₾ / ${t('kg')} → <b>${amount.toFixed(2)} ₾</b></span>
+          <span style="font-size:12px;color:#68756e">${unitPrice.toFixed(2)} ₾ / ${t('kg')} → <b>${amount.toFixed(2)} ₾</b></span><br><span style="font-size:11px;color:#68756e">${mode==='local'?(lang==='ka'?'ადგილზე შეძენა':'Local purchase'):(lang==='ka'?'წინასწარი შეკვეთა':'Pre-order')}</span>
         </div>
         <div class="qty">
           <button type="button" onclick="changeCartQty('${escHtml(prod.en)}',${qty - 0.1})">−</button>
@@ -519,6 +556,7 @@ async function sendRequest(){
       name: prod.en,
       nameKa: prod.ka || '',
       quantity: qty,
+      purchaseMode: purchaseModes[prod.en] || getPurchaseMode(prod),
       unit: 'kg',
       unitPrice: unitPrice,
       status: prod.status || 'PRE-ORDER'
@@ -559,7 +597,9 @@ function normalizeProductsList(rawList){
     price: Number(p.price ?? p.unitPrice ?? 0) || 0,
     image: p.image ?? p.img ?? '',
     category: p.category ?? 'vegetable',
-    status: p.status ?? 'PRE-ORDER'
+    status: p.status ?? 'PRE-ORDER',
+    descriptionKa: p.descriptionKa ?? '',
+    descriptionEn: p.descriptionEn ?? ''
   })).filter(p=>p.en || p.ka);
 }
 
