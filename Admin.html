@@ -25,6 +25,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div><label>Category</label><select id="category"><option value="vegetable">Vegetable</option><option value="fruit">Fruit</option></select></div>
 <div><label>Status</label><select id="status"><option>PRE-ORDER</option><option>AVAILABLE</option><option>OUT OF STOCK</option></select></div>
 <div><label>Display order</label><input id="sortOrder" type="number"></div>
+<div><label>აღწერა ქართულად</label><textarea id="descriptionKa" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
+<div><label>Description in English</label><textarea id="descriptionEn" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
 <div><label>Product photo</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <label><input id="active" type="checkbox" checked style="width:auto"> Active on website</label><p class="muted" id="imageState"></p>
 <div class="actions"><button onclick="saveProduct()">Save product</button><button class="secondary" onclick="closeEditor()">Cancel</button></div></div>
@@ -35,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </section></main>
 <script>
 let token='',role='',products=[],imageUrl='';const CLIENT_ID='509706176623-7rnv6ndp8bjcgql4pfekj5qrc2ebqm9d.apps.googleusercontent.com';
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwW-fpZksfTJi7XUNVYrDkQ-gEEhI_vBIVtE11UJUR8iwViNM6Lco_fUFY3qAhReVrdiQ/exec';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwW-fpZksfTJi7XUNVYrDk-gEEhI_vBIVtE11UJUR8iwViNM6Lco_fUFY3qAhReVrdiQ/exec';
 let requestCounter=0;
 function say(s){document.getElementById('msg').textContent=s;const a=document.getElementById('adminMsg');if(a)a.textContent=s;}
 function init(){
@@ -76,6 +78,7 @@ function editProduct(id){fill(products.find(p=>p.id===id)||{});}
 function fill(p){
  document.getElementById('editor').classList.remove('hidden');
  ['id','en','ka','price','category','status','sortOrder'].forEach(k=>document.getElementById(k==='id'?'pid':k).value=p[k]??'');
+ document.getElementById('descriptionKa').value=p.descriptionKa||'';document.getElementById('descriptionEn').value=p.descriptionEn||'';
  document.getElementById('active').checked=p.active!==false;imageUrl=p.image||'';
  document.getElementById('imageState').textContent=imageUrl?'Current image saved. Choose a new file to replace it.':'No image selected.';
  document.getElementById('photo').value='';
@@ -92,7 +95,8 @@ async function saveProduct(){
   }
   const p={id:document.getElementById('pid').value,en:document.getElementById('en').value,ka:document.getElementById('ka').value,
    price:document.getElementById('price').value,category:document.getElementById('category').value,status:document.getElementById('status').value,
-   active:document.getElementById('active').checked,image:imageUrl,sortOrder:document.getElementById('sortOrder').value};
+   active:document.getElementById('active').checked,image:imageUrl,sortOrder:document.getElementById('sortOrder').value,
+   descriptionKa:document.getElementById('descriptionKa').value,descriptionEn:document.getElementById('descriptionEn').value};
   await call('saveProduct',p);say('Product saved.');closeEditor();loadProducts();
  }catch(e){alert(e.message);}
 }
