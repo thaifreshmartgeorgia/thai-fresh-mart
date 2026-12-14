@@ -362,7 +362,10 @@ function renderGrid(list){
         </div>
 
         <div class="pinfo">
-          <div class="english">${escHtml(sub)}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%">
+            <div class="english">${escHtml(sub)}</div>
+            <button type="button" onclick="openDescription('${escHtml(key)}')" style="flex-shrink:0;background:transparent;color:var(--forest);border:1px solid #d8e1d8;border-radius:8px;padding:6px 10px;font-size:11px">${lang==='ka'?'აღწერა':'Description'}</button>
+          </div>
           <h3>${escHtml(title)}</h3>
 
           <div class="price">
@@ -375,7 +378,6 @@ function renderGrid(list){
             <button type="button" onclick="setPurchaseMode('${escHtml(key)}','local')" ${isOut ? 'disabled' : ''} style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='local'?'#173d32':'#ddd'};background:${mode==='local'?'#173d32':'#fff'};color:${mode==='local'?'#fff':'#445'};font-size:11px">${lang==='ka'?'ადგილზე შეძენა':'Local purchase'}</button>
             <button type="button" onclick="setPurchaseMode('${escHtml(key)}','preorder')" style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='preorder'?'#173d32':'#ddd'};background:${mode==='preorder'?'#173d32':'#fff'};color:${mode==='preorder'?'#fff':'#445'};font-size:11px">${lang==='ka'?'წინასწარი შეკვეთა':'Pre-order'}</button>
           </div>
-          <button type="button" onclick="openDescription('${escHtml(key)}')" style="background:transparent;color:var(--forest);border:1px solid #d8e1d8;border-radius:8px;padding:6px 10px;font-size:11px;margin-bottom:8px">${lang==='ka'?'აღწერა':'Description'}</button>
 
           <div class="add-row">
             <button class="add-product ${draft > 0 ? 'ready' : ''}"
