@@ -1,7 +1,6 @@
 import type { Locale } from '@/domain/product';
 
 const ka = {
-  tagline: 'ახალი პროდუქტები · აზიური სპეციალიტეტები',
   modeFresh: 'THAI FRESH',
   modeMarket: 'THAI MARKET',
   cart: 'შეკვეთა',
@@ -81,7 +80,6 @@ const ka = {
 export type MessageKey = keyof typeof ka;
 
 const en: Record<MessageKey, string> = {
-  tagline: 'Fresh products · Asian specialties',
   modeFresh: 'THAI FRESH',
   modeMarket: 'THAI MARKET',
   cart: 'Order',
