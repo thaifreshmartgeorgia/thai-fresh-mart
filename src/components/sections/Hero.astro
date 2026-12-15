@@ -2,6 +2,7 @@
 import { ArrowRight, BadgePercent, Sparkles, Truck } from 'lucide-react';
 import T from '@/components/i18n/T.astro';
 import { withBase } from '@/lib/url';
+import { MARKET_CATEGORIES } from '@/data/market-categories';
 
 // Small screens: one row of 4 tiles. Desktop: compact 3×3 bento (first tile is 2×2).
 const tiles = [
@@ -12,53 +13,93 @@ const tiles = [
   { src: 'images/49.jpg', cls: 'hidden lg:block lg:rotate-[-2deg]' },
   { src: 'images/20.jpg', cls: 'hidden lg:block lg:rotate-[3deg]' },
 ];
+
+const MARKET_TILE_CLS = [
+  'lg:col-span-2 lg:row-span-2 lg:aspect-auto lg:rotate-[-2deg]',
+  'lg:rotate-[3deg]',
+  'lg:rotate-[-3deg]',
+  'lg:rotate-[2deg]',
+  'hidden lg:flex lg:rotate-[-2deg]',
+];
 ---
 <section class="px-3 pt-3 sm:px-5">
   <div class="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand px-5 py-8 text-white transition-colors duration-500 sm:px-10 sm:py-10 lg:px-12 lg:py-11">
     <!-- aurora background -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-      <div class="absolute inset-0 bg-[radial-gradient(40rem_30rem_at_0%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_70%),radial-gradient(40rem_32rem_at_100%_100%,rgb(52_211_153/0.18),transparent_70%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(40rem_30rem_at_0%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_70%),radial-gradient(40rem_32rem_at_100%_100%,color-mix(in_oklab,var(--color-accent)_14%,transparent),transparent_70%)]"></div>
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.08)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
     </div>
 
     <div class="grid items-center gap-7 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
       <div>
         <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-accent ring-1 ring-white/15 sm:text-xs">
-          <Sparkles className="size-3.5" /> <T k="heroKicker" />
+          <Sparkles className="size-3.5" />
+          <span class="fresh-only"><T k="heroKicker" /></span>
+          <span class="market-only"><T k="marketKicker" /></span>
         </p>
         <h1 class="mt-4 font-display text-[clamp(1.8rem,4vw,3.4rem)] leading-[1.06] font-extrabold tracking-tight text-balance">
-          <T k="heroTitleA" />
-          <span class="block bg-gradient-to-r from-accent via-lime-200 to-emerald-200 bg-clip-text text-transparent"><T k="heroTitleB" /></span>
+          <span class="fresh-only">
+            <T k="heroTitleA" />
+            <span class="block bg-gradient-to-r from-accent via-lime-200 to-emerald-200 bg-clip-text text-transparent"><T k="heroTitleB" /></span>
+          </span>
+          <span class="market-only">
+            <T k="heroMarketTitleA" />
+            <span class="block bg-gradient-to-r from-accent via-rose-100 to-white bg-clip-text text-transparent"><T k="heroMarketTitleB" /></span>
+          </span>
         </h1>
-        <p class="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base"><T k="heroText" /></p>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+          <span class="fresh-only"><T k="heroText" /></span>
+          <span class="market-only"><T k="marketIntro" /></span>
+        </p>
         <div class="mt-5 flex flex-wrap gap-2.5">
-          <a href="#catalog" class="group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-accent-ink shadow-[0_10px_30px_-10px] shadow-accent transition hover:brightness-95 active:scale-[0.98]">
+          <a href="#catalog" class="fresh-only group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-accent-ink shadow-[0_10px_30px_-10px] shadow-accent transition hover:brightness-95 active:scale-[0.98]">
+            <T k="heroCta" /> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
+          <a href="#market" class="market-only group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-bold text-accent-ink shadow-[0_10px_30px_-10px] shadow-accent transition hover:brightness-95 active:scale-[0.98]">
             <T k="heroCta" /> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a href="#perks" class="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
             <T k="heroCta2" />
           </a>
         </div>
-        <dl class="mt-6 grid max-w-md grid-cols-3 gap-3 border-t border-white/10 pt-4">
+        <dl class="fresh-only mt-6 grid max-w-md grid-cols-3 gap-3 border-t border-white/10 pt-4">
           <div><dt class="text-[11px] text-white/60"><T k="heroStatProducts" /></dt><dd class="font-display text-lg font-extrabold sm:text-xl">50+</dd></div>
           <div><dt class="text-[11px] text-white/60"><T k="heroStatDelivery" /></dt><dd class="font-display text-lg font-extrabold sm:text-xl"><T k="heroStatFree" /></dd></div>
           <div><dt class="text-[11px] text-white/60"><T k="heroStatPreorder" /></dt><dd class="font-display text-lg font-extrabold text-accent sm:text-xl">−5 ₾</dd></div>
         </dl>
+        <dl class="market-only mt-6 grid max-w-md grid-cols-3 gap-3 border-t border-white/10 pt-4">
+          <div><dt class="text-[11px] text-white/60"><T k="heroStatCategories" /></dt><dd class="font-display text-lg font-extrabold sm:text-xl">{MARKET_CATEGORIES.length}</dd></div>
+          <div><dt class="text-[11px] text-white/60"><T k="heroStatDelivery" /></dt><dd class="font-display text-lg font-extrabold sm:text-xl"><T k="heroStatFree" /></dd></div>
+          <div><dt class="text-[11px] text-white/60"><T k="heroStatCatalog" /></dt><dd class="font-display text-lg font-extrabold text-accent sm:text-xl"><T k="heroStatSoon" /></dd></div>
+        </dl>
       </div>
 
       <div class="relative w-full lg:ml-auto lg:max-w-[23rem]">
-        <div class="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-3 lg:grid-rows-3">
+        <div class="fresh-only grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-3 lg:grid-rows-3">
           {tiles.map((t) => (
             <div class={`overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl shadow-black/25 transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] lg:rounded-[1.4rem] lg:p-2 ${t.cls}`}>
               <img src={withBase(t.src)} alt="" class="aspect-square size-full object-contain" loading="eager" />
             </div>
           ))}
         </div>
-        <div class="absolute -bottom-5 -left-8 hidden animate-float items-center gap-2.5 rounded-2xl bg-white/90 px-3.5 py-2.5 text-ink shadow-xl ring-1 ring-black/5 backdrop-blur lg:flex">
+        <!-- THAI MARKET has no product photos yet: show its departments instead. -->
+        <div class="market-only grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-3 lg:grid-rows-3">
+          {MARKET_CATEGORIES.map((c, i) => (
+            <div class={`flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl bg-white p-1.5 text-center shadow-xl shadow-black/25 transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] lg:gap-2 lg:rounded-[1.4rem] lg:p-2 ${MARKET_TILE_CLS[i]}`}>
+              <span class={`leading-none ${i === 0 ? 'text-3xl lg:text-7xl' : 'text-3xl lg:text-4xl'}`}>{c.icon}</span>
+              <span class={`font-display font-bold text-brand ${i === 0 ? 'hidden text-base lg:block' : 'hidden text-[11px] leading-tight lg:block'}`}><T k={c.k} /></span>
+            </div>
+          ))}
+          <div class="hidden aspect-square flex-col items-center justify-center gap-1 rounded-2xl bg-accent p-2 text-center text-accent-ink shadow-xl shadow-black/25 lg:flex lg:rotate-[3deg] lg:rounded-[1.4rem]">
+            <Sparkles className="size-6" />
+            <span class="font-display text-[11px] leading-tight font-bold"><T k="heroStatSoon" /></span>
+          </div>
+        </div>
+        <div class="fresh-only absolute -bottom-5 -left-8 hidden animate-float items-center gap-2.5 rounded-2xl bg-white/90 px-3.5 py-2.5 text-ink shadow-xl ring-1 ring-black/5 backdrop-blur lg:flex">
           <span class="grid size-8 place-items-center rounded-xl bg-brand text-accent"><Truck className="size-4" /></span>
           <span class="text-xs leading-tight font-bold"><T k="perkFreeTitle" /></span>
         </div>
-        <div class="absolute -top-4 -right-5 hidden animate-float items-center gap-1.5 rounded-2xl bg-accent px-3.5 py-2.5 text-accent-ink shadow-xl [animation-delay:-3s] lg:flex">
+        <div class="fresh-only absolute -top-4 -right-5 hidden animate-float items-center gap-1.5 rounded-2xl bg-accent px-3.5 py-2.5 text-accent-ink shadow-xl [animation-delay:-3s] lg:flex">
           <BadgePercent className="size-4" /><span class="text-xs font-extrabold">−5 ₾/kg</span>
         </div>
       </div>
