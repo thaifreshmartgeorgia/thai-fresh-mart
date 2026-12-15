@@ -35,18 +35,19 @@ footer{background:#102b20;color:#e6f1e9;padding:32px 20px;text-align:center;lett
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:180px}.promo-panel{grid-template-columns:1fr;gap:8px}.promo-item+.promo-item{border-left:0;border-top:1px solid #dcd3c1;padding:10px 0 0}.promo-item{padding:3px 0}.hero{margin:18px 14px 15px;padding:38px 28px;min-height:240px}.promo-wrap{padding:0 14px}}
 @media(max-width:520px){.nav{padding:12px 14px}.brand{font-size:16px;letter-spacing:1.3px}.tag{font-size:8px;letter-spacing:1.6px}.lang-select{padding:8px 30px 8px 11px;font-size:12px}.cartbtn{padding:10px 12px;font-size:12px}.hero{margin:12px 10px 14px;padding:30px 21px;border-radius:15px;min-height:215px}.hero h1{font-size:30px}.hero p{font-size:14px}.promo-wrap{padding:0 10px;margin-bottom:20px}.promo-panel{padding:13px 15px;border-radius:13px}.promo-item{font-size:12px}.checkmark{width:24px;height:24px;flex-basis:24px}main{padding:0 10px 50px}.section-head h2{font-size:20px}.tools{gap:7px;flex-wrap:wrap}.tools select{padding:11px 8px;font-size:12px;max-width:130px}.tools input{min-width:120px;padding:11px 10px;font-size:13px}.count{width:100%;text-align:right}.grid{gap:9px}.product{border-radius:12px}.photo{height:135px;padding:7px}.pinfo{padding:10px}.pinfo h3{font-size:15px;min-height:40px}.price strong{font-size:18px}.preorder{font-size:10px}.add-row{gap:4px}.add-product{font-size:9px;padding:7px 3px!important}.product-units{gap:3px}.unit-control{grid-template-columns:20px minmax(16px,1fr) 20px;gap:1px;padding:4px 1px}.unit-control button{width:20px;height:26px;font-size:13px}.unit-value{font-size:10px}.in-cart{font-size:9px;padding:7px 4px}.modal{padding:18px}.line{flex-direction:column}.qty{justify-content:flex-start}}
 
-.mode-switch{position:relative;display:flex;gap:7px;padding:5px;border-radius:32px;background:#ffffff16;border:1px solid #ffffff55;margin-right:42px;transform:translateX(-28px);box-shadow:0 4px 15px #071b1433;overflow:hidden}
-.mode-btn{position:static;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#e7eee8;border-radius:26px;padding:8px 20px;min-height:58px;font-size:14px;font-weight:950;letter-spacing:.4px;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s;overflow:visible;isolation:isolate}
-.mode-btn.active{z-index:1;color:#26320a;animation:strongBlink 1.5s ease-in-out infinite}
-.mode-btn .switch-arrows{position:absolute;top:50%;z-index:0;display:inline-flex;align-items:center;height:100%;padding:0;margin:0;font-size:50px;font-weight:200;letter-spacing:-13px;line-height:.7;color:#20ef58;opacity:.42;text-shadow:0 0 2px #087a2b,0 0 5px #20ef58;white-space:nowrap;pointer-events:none;will-change:left;transform:translate(-50%,-50%)}
-.mode-btn#freshMode .switch-arrows{left:37.5%;right:auto;animation:arrowAcrossToMarket 6.8s cubic-bezier(.45,0,.35,1) infinite}
-.mode-btn#marketMode .switch-arrows{left:62.5%;right:auto;transform:translate(-50%,-50%) scaleX(-1);animation:arrowAcrossToFresh 6.8s cubic-bezier(.45,0,.35,1) infinite}
-@keyframes strongBlink{0%,100%{background:#fff3a6;color:#26320a;box-shadow:0 0 0 0 #ffd40033,0 2px 8px #00000022}50%{background:#ffd21a;color:#26320a;box-shadow:0 0 0 4px #ffe36a88,0 0 22px 7px #ffd21aaa}}
-@keyframes arrowAcrossToMarket{0%,100%{left:37.5%;transform:translate(-50%,-50%)}50%{left:62.5%;transform:translate(-50%,-50%)}}
-@keyframes arrowAcrossToFresh{0%,100%{left:62.5%;transform:translate(-50%,-50%) scaleX(-1)}50%{left:37.5%;transform:translate(-50%,-50%) scaleX(-1)}}
-.filter-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filter-chip{border:1px solid #d9dfd6;background:#fff;color:#415449;border-radius:24px;padding:10px 15px;font-size:13px;font-weight:750;transition:.18s}.filter-chip:hover,.filter-chip.active{background:var(--forest);border-color:var(--forest);color:#fff}.tools{align-items:center;flex-wrap:wrap}.market-landing{padding:20px 0 45px}.market-hero{background:linear-gradient(135deg,#4a1426,#762c43);color:#fff;padding:45px;border-radius:20px;box-shadow:0 12px 30px #541b2b20}.market-kicker{color:#f0c9a2;font-size:11px;font-weight:800;letter-spacing:2px}.market-hero h2{font-size:clamp(28px,4vw,44px);margin:14px 0 8px}.market-hero p{max-width:650px;line-height:1.7;color:#f5e9eb}.market-categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:22px 0}.market-categories div{background:#fff;border:1px solid #eadde1;border-radius:14px;padding:20px 12px;text-align:center;color:#542034;display:flex;flex-direction:column;gap:10px;align-items:center}.market-categories strong{font-size:13px}.market-soon{text-align:center;color:#805466;font-weight:700;padding:20px}.market-mode{--forest:#541b2d;--forest2:#722b42;--cream:#f4e9ec;--paper:#fffafb;--ink:#34232a;--muted:#89747b;--line:#eadde1;--pale:#f7edf0;--gold:#c9a16a}.market-mode header{background:#541b2d}.market-mode .hero{background:linear-gradient(90deg,rgba(65,15,34,.91),rgba(91,29,51,.70) 55%,rgba(91,29,51,.18)),url("images/banner.jpg") center/cover no-repeat}.market-mode .promo-item{color:#541b2d}.market-mode .checkmark{background:#541b2d}.market-mode .checkout-card{background:#541b2d}.market-mode .mode-btn.active{color:#541b2d}.market-mode .filter-chip:hover,.market-mode .filter-chip.active{background:#541b2d;border-color:#541b2d}
-@media(max-width:850px){.market-categories{grid-template-columns:repeat(2,1fr)}.mode-switch{order:3;width:100%;justify-content:center;margin:8px 0 0;transform:none}.nav{flex-wrap:wrap}.nav-actions{flex-wrap:wrap;justify-content:flex-end}}
-@media(max-width:520px){.mode-btn{font-size:11px;padding:7px 12px;min-height:50px}.mode-btn .switch-arrows{font-size:42px;letter-spacing:-11px;height:100%}.filter-chips{width:100%;gap:6px}.filter-chip{font-size:11px;padding:9px 11px}.market-hero{padding:28px 20px}.market-categories{gap:8px}.market-categories div{padding:14px 8px}.market-categories strong{font-size:11px}}
+.mode-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#0000002e;border:1px solid #ffffff2b;box-shadow:inset 0 2px 6px #0000002a;margin-right:14px;isolation:isolate}
+.mode-switch::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(135deg,#f6dc9f,#c9a15e);box-shadow:0 4px 14px #00000040,inset 0 1px 0 #ffffff80;transition:transform .45s cubic-bezier(.65,0,.35,1);overflow:hidden}
+.mode-switch::after{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(110deg,transparent 30%,#ffffff8c 50%,transparent 70%) -150% 0/250% 100% no-repeat;transition:transform .45s cubic-bezier(.65,0,.35,1);animation:modeSheen 4.5s ease-in-out infinite;pointer-events:none}
+.mode-switch.market::before,.mode-switch.market::after{transform:translateX(100%)}
+.mode-btn{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#ffffffb3;border-radius:999px;padding:11px 22px;font-size:13px;font-weight:850;letter-spacing:.8px;white-space:nowrap;transition:color .35s}
+.mode-btn:not(.active):hover{color:#fff}
+.mode-btn.active{color:#1c3027}
+.market-mode .mode-btn.active{color:#4a1426}
+@keyframes modeSheen{0%,55%{background-position:-150% 0}85%,100%{background-position:250% 0}}
+@media(prefers-reduced-motion:reduce){.mode-switch::before,.mode-switch::after{transition:none;animation:none}}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filter-chip{border:1px solid #d9dfd6;background:#fff;color:#415449;border-radius:24px;padding:10px 15px;font-size:13px;font-weight:750;transition:.18s}.filter-chip:hover,.filter-chip.active{background:var(--forest);border-color:var(--forest);color:#fff}.tools{align-items:center;flex-wrap:wrap}.market-landing{padding:20px 0 45px}.market-hero{background:linear-gradient(135deg,#4a1426,#762c43);color:#fff;padding:45px;border-radius:20px;box-shadow:0 12px 30px #541b2b20}.market-kicker{color:#f0c9a2;font-size:11px;font-weight:800;letter-spacing:2px}.market-hero h2{font-size:clamp(28px,4vw,44px);margin:14px 0 8px}.market-hero p{max-width:650px;line-height:1.7;color:#f5e9eb}.market-categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:22px 0}.market-categories div{background:#fff;border:1px solid #eadde1;border-radius:14px;padding:20px 12px;text-align:center;color:#542034;display:flex;flex-direction:column;gap:10px;align-items:center}.market-categories strong{font-size:13px}.market-soon{text-align:center;color:#805466;font-weight:700;padding:20px}.market-mode{--forest:#541b2d;--forest2:#722b42;--cream:#f4e9ec;--paper:#fffafb;--ink:#34232a;--muted:#89747b;--line:#eadde1;--pale:#f7edf0;--gold:#c9a16a}.market-mode header{background:#541b2d}.market-mode .hero{background:linear-gradient(90deg,rgba(65,15,34,.91),rgba(91,29,51,.70) 55%,rgba(91,29,51,.18)),url("images/banner.jpg") center/cover no-repeat}.market-mode .promo-item{color:#541b2d}.market-mode .checkmark{background:#541b2d}.market-mode .checkout-card{background:#541b2d}.market-mode .filter-chip:hover,.market-mode .filter-chip.active{background:#541b2d;border-color:#541b2d}
+@media(max-width:850px){.market-categories{grid-template-columns:repeat(2,1fr)}.mode-switch{order:3;width:100%;margin:8px 0 0}.nav{flex-wrap:wrap}.nav-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:520px){.mode-btn{font-size:11px;padding:9px 10px;letter-spacing:.4px}.filter-chips{width:100%;gap:6px}.filter-chip{font-size:11px;padding:9px 11px}.market-hero{padding:28px 20px}.market-categories{gap:8px}.market-categories div{padding:14px 8px}.market-categories strong{font-size:11px}}
 
 /* Mobile product controls */
 @media (max-width: 520px) {
@@ -84,7 +85,28 @@ footer{background:#102b20;color:#e6f1e9;padding:32px 20px;text-align:center;lett
   }
 }
 
-</style></head><body><header><div class="nav"><div><div class="brand" id="brandName">THAI FRESH MART</div><div class="tag" id="brandTag">FRESH PRODUCTS · ASIAN SPECIALTIES</div></div><div class="nav-actions"><div class="mode-switch"><button class="mode-btn active" id="freshMode" onclick="switchMode('fresh')">🥬 THAI FRESH <span class="switch-arrows" aria-hidden="true">&gt;&gt;&gt;</span></button><button class="mode-btn" id="marketMode" onclick="switchMode('market')"><span class="switch-arrows" aria-hidden="true">&gt;&gt;&gt;</span> 🛍️ THAI MARKET</button></div><select class="lang-select" id="langSelect" aria-label="Select language" onchange="setLang(this.value)"><option value="ka" selected>🇬🇪 ქართული</option><option value="en">🇬🇧 English</option></select><button class="cartbtn" onclick="openCart()"><span data-i18n="cart">შეკვეთა</span> (<span id="cartCount">0</span>)</button></div></div></header>
+/* Product card: description button, stock status, purchase modes */
+.pinfo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.product .desc-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 6px;border-radius:999px;border:1px solid #dfe6df;background:#f5f8f4;color:var(--forest);font-size:11px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.product .desc-btn:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.desc-btn .i{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:#fff;font:700 11px Georgia,serif;font-style:italic;transition:background .2s,color .2s}
+.product .desc-btn:hover .i{background:#fff;color:var(--forest)}
+.status{border:1px solid transparent}
+.status.in-stock{background:#eaf6ee;border-color:#a9d9ba;color:#1f6b42}
+.status.out-stock{background:#fdf2f1;border-color:#efc4bf;color:#b4463d}
+.purchase-modes{display:flex;gap:5px;width:100%;margin:4px 0 9px}
+.product .pm-btn{flex:1;padding:7px 5px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#445;font-size:11px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.product .pm-btn.selected{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
+.product .pm-btn.green{border-color:#7cc596;color:#1f6b42}
+.product .pm-btn.green.selected{color:#fff}
+.product .pm-btn.blocked,.product .pm-btn.blocked:hover{background:#fdf2f1;border-color:#f3d2ce;color:#cf8b84;cursor:not-allowed}
+
+/* Cart: kg + gram steppers */
+.cart-units{display:flex;gap:5px;width:200px}
+.cart-units .unit-control{flex:1 1 50%}
+@media(max-width:520px){.cart-units{width:100%;max-width:260px}}
+
+</style></head><body><header><div class="nav"><div><div class="brand" id="brandName">THAI FRESH MART</div><div class="tag" id="brandTag">FRESH PRODUCTS · ASIAN SPECIALTIES</div></div><div class="nav-actions"><div class="mode-switch" id="modeSwitch"><button class="mode-btn active" id="freshMode" onclick="switchMode('fresh')">🥬 THAI FRESH</button><button class="mode-btn" id="marketMode" onclick="switchMode('market')">🛍️ THAI MARKET</button></div><select class="lang-select" id="langSelect" aria-label="Select language" onchange="setLang(this.value)"><option value="ka" selected>🇬🇪 ქართული</option><option value="en">🇬🇧 English</option></select><button class="cartbtn" onclick="openCart()"><span data-i18n="cart">შეკვეთა</span> (<span id="cartCount">0</span>)</button></div></div></header>
 <section class="hero"><small>THAI FRESH MART · PREMIUM ASIAN PRODUCE</small><div class="hero-mark"></div><h1 data-i18n="heroTitle">აზიური ბოსტნეული და ტროპიკული ხილი</h1><p data-i18n="heroText">შერჩეული ახალი პროდუქტები თქვენი ბიზნესისთვის — პირდაპირ THAI FRESH MART-ისგან.</p></section>
 <section class="promo-wrap"><div class="promo-panel"><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoFree">უფასო მიწოდება</span></div><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoFive">წინასწარ შეკვეთაზე 5 ₾/კგ ფასდაკლება</span></div><div class="promo-item"><span class="checkmark">✓</span><span data-i18n="promoEight">ერთი სახეობის პროდუქტის 10 კგ ან მეტის შეკვეთის შემთხვევაში დამატებით 3 ₾/კგ ფასდაკლება</span></div></div></section>
 <main><div id="freshSection" class="catalog-layout"><div class="catalog-main"><div class="section-head"><div><h2 data-i18n="catalogTitle">პროდუქტების კატალოგი</h2><p data-i18n="catalogSub">აირჩიე პროდუქტები და მიუთითე სასურველი რაოდენობა.</p></div></div><div class="tools"><div class="filter-chips" role="group" aria-label="Product filters"><button class="filter-chip active" data-filter="all" onclick="setFilter('all')" data-i18n="filterAll">ყველა</button><button class="filter-chip" data-filter="fruit" onclick="setFilter('fruit')" data-i18n="filterFruit">ხილი</button><button class="filter-chip" data-filter="vegetable" onclick="setFilter('vegetable')" data-i18n="filterVeg">ბოსტნეული</button><button class="filter-chip" data-filter="culinary" onclick="setFilter('culinary')" data-i18n="filterCulinary">ხილი კულინარიისთვის</button></div><input id="search" placeholder="მოძებნე ქართულად ან ინგლისურად…" data-i18n-placeholder="search" oninput="filterProducts()"><span class="count" id="count"></span></div><div class="grid" id="grid"></div></div><aside class="checkout-rail"><div class="checkout-card"><div class="checkout-icon">✓</div><h3 data-i18n="checkoutTitle">შეკვეთის გაფორმება</h3><p data-i18n="checkoutText">შეაგროვე სასურველი პროდუქტები კალათაში და გამოგვიგზავნე შეკვეთის მოთხოვნა.</p><div class="checkout-stats"><span id="floatingCount">0 პროდუქტი</span><br><strong id="floatingWeight">0 კგ</strong></div><button onclick="openCart()" data-i18n="checkoutButton">შეკვეთის გაფორმება →</button></div></aside></div><section id="marketLanding" class="market-landing" style="display:none"><div class="market-hero"><span class="market-kicker">THAI MARKET · ASIAN GROCERY</span><h2 data-i18n="marketTitle">აზიური პროდუქტების მარკეტი</h2><p data-i18n="marketIntro">ტკბილეული, ჩიფსები, სოუსები, სანელებლები და სხვა აზიური პროდუქტები — ერთ სივრცეში.</p></div><div class="market-categories"><div>🍬 <strong data-i18n="marketSweets">ტკბილეული</strong></div><div>🥔 <strong data-i18n="marketChips">ჩიფსები და სნექები</strong></div><div>🥢 <strong data-i18n="marketSauces">სოუსები და სანელებლები</strong></div><div>🥤 <strong data-i18n="marketDrinks">სასმელები</strong></div><div>📦 <strong data-i18n="marketOther">სხვა აზიური პროდუქტები</strong></div></div><p class="market-soon" data-i18n="marketSoon">ამ განყოფილების კატალოგი მალე დაემატება.</p></section></main>
@@ -187,7 +209,7 @@ const words={
   idno:'საიდენტიფიკაციო კოდი',person:'საკონტაქტო პირი',phone:'ტელეფონი',note:'შენიშვნა (არასავალდებულო)',
   submitOrder:'შეკვეთის გაგზავნა',sending:'იგზავნება შეკვეთა და ინვოისი...',add:'დამატება',
   inCart:'კალათაშია:',empty:'კალათა ცარიელია',total:'სავარაუდო ჯამი',
-  kg:'კგ',count:'პროდუქტი',status:'წინასწარი შეკვეთა',kgPrice:'/ 1 კგ',
+  kg:'კგ',g:'გ',count:'პროდუქტი',status:'წინასწარი შეკვეთა',kgPrice:'/ 1 კგ',
   loading:'კატალოგი იტვირთება...',
   footer:'შეკვეთა მოთხოვნაა და საბოლოო დადასტურებას საჭიროებს.',
   notice:'შეკვეთის მოთხოვნა გაიგზავნება THAI FRESH MART-ში.',
@@ -210,7 +232,7 @@ const words={
   idno:'Company ID number',person:'Contact person',phone:'Phone number',note:'Note (optional)',
   submitOrder:'Submit order request',sending:'Sending order and invoice...',add:'Add',
   inCart:'In cart:',empty:'Your cart is empty',total:'Estimated total',
-  kg:'kg',count:'products',status:'PRE-ORDER',kgPrice:'/ 1 kg',
+  kg:'kg',g:'g',count:'products',status:'PRE-ORDER',kgPrice:'/ 1 kg',
   loading:'Loading catalogue...',
   footer:'Your order is a request and requires final confirmation.',
   notice:'Your order request will be sent to THAI FRESH MART.',
@@ -238,16 +260,19 @@ function getEffectiveUnitPrice(p, qtyKg, mode){
   return Math.round(price * 100) / 100;
 }
 
+// Only two stock states: AVAILABLE (in stock) or anything else (out of stock -> pre-order only)
+function isInStock(p){ return String(p.status || '').toUpperCase() === 'AVAILABLE'; }
+
 function getPurchaseMode(p){
   const key = p.en || p.ka;
-  if (!purchaseModes[key]) purchaseModes[key] = String(p.status || '').toUpperCase() === 'AVAILABLE' ? 'local' : 'preorder';
-  if (String(p.status || '').toUpperCase() === 'OUT OF STOCK') purchaseModes[key] = 'preorder';
+  if (!purchaseModes[key]) purchaseModes[key] = isInStock(p) ? 'local' : 'preorder';
+  if (!isInStock(p)) purchaseModes[key] = 'preorder';
   return purchaseModes[key];
 }
 function setPurchaseMode(key, mode){
   const p = products.find(x => (x.en || x.ka) === key);
   if (!p) return;
-  if (mode === 'local' && String(p.status || '').toUpperCase() === 'OUT OF STOCK') return;
+  if (mode === 'local' && !isInStock(p)) return;
   purchaseModes[key] = mode === 'local' ? 'local' : 'preorder';
   filterProducts();
   if (document.getElementById('overlay').classList.contains('open')) renderCartModal();
@@ -270,10 +295,8 @@ function resolveProductImage(p){
 }
 
 function productStatusLabel(p){
-  const status = String(p.status || 'PRE-ORDER').toUpperCase();
-  if (status === 'AVAILABLE') return lang === 'ka' ? 'ხელმისაწვდომია' : 'AVAILABLE';
-  if (status === 'OUT OF STOCK') return lang === 'ka' ? 'ამოწურულია' : 'OUT OF STOCK';
-  return t('status');
+  if (isInStock(p)) return lang === 'ka' ? 'მარაგშია' : 'IN STOCK';
+  return lang === 'ka' ? 'ამოწურულია → მხოლოდ წინასწარი შეკვეთა' : 'OUT OF STOCK → PRE-ORDER ONLY';
 }
 
 function setLang(l){
@@ -305,6 +328,7 @@ function switchMode(mode){
   document.body.classList.toggle('market-mode', currentMode === 'market');
   document.getElementById('freshMode').classList.toggle('active', currentMode === 'fresh');
   document.getElementById('marketMode').classList.toggle('active', currentMode === 'market');
+  document.getElementById('modeSwitch').classList.toggle('market', currentMode === 'market');
   document.getElementById('freshSection').style.display = currentMode === 'fresh' ? '' : 'none';
   document.getElementById('marketLanding').style.display = currentMode === 'market' ? '' : 'none';
 }
@@ -341,7 +365,8 @@ function renderGrid(list){
     const key = p.en;
     const draft = roundKg(draftQty[key] ?? 0.5);
     const inCartQty = roundKg(cart[key] || 0);
-    const isOut = String(p.status || '').toUpperCase() === 'OUT OF STOCK';
+    const isAvail = isInStock(p);
+    const isOut = !isAvail;
     const mode = getPurchaseMode(p);
 
     const title = lang === 'ka' ? (p.ka || p.en) : (p.en || p.ka);
@@ -362,9 +387,9 @@ function renderGrid(list){
         </div>
 
         <div class="pinfo">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%">
+          <div class="pinfo-top">
             <div class="english">${escHtml(sub)}</div>
-            <button type="button" onclick="openDescription('${escHtml(key)}')" style="flex-shrink:0;background:transparent;color:var(--forest);border:1px solid #d8e1d8;border-radius:8px;padding:6px 10px;font-size:11px">${lang==='ka'?'აღწერა':'Description'}</button>
+            <button type="button" class="desc-btn" onclick="openDescription('${escHtml(key)}')"><span class="i">i</span>${lang==='ka'?'აღწერა':'Description'}</button>
           </div>
           <h3>${escHtml(title)}</h3>
 
@@ -373,10 +398,10 @@ function renderGrid(list){
             <span>${t('kgPrice')}</span>
           </div>
 
-          <span class="status">${escHtml(productStatusLabel(p))}</span>
-          <div class="purchase-modes" style="display:flex;gap:5px;width:100%;margin:4px 0 9px">
-            <button type="button" onclick="setPurchaseMode('${escHtml(key)}','local')" ${isOut ? 'disabled' : ''} style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='local'?'#173d32':'#ddd'};background:${mode==='local'?'#173d32':'#fff'};color:${mode==='local'?'#fff':'#445'};font-size:11px">${lang==='ka'?'ადგილზე შეძენა':'Local purchase'}</button>
-            <button type="button" onclick="setPurchaseMode('${escHtml(key)}','preorder')" style="flex:1;padding:7px 5px;border-radius:8px;border:1px solid ${mode==='preorder'?'#173d32':'#ddd'};background:${mode==='preorder'?'#173d32':'#fff'};color:${mode==='preorder'?'#fff':'#445'};font-size:11px">${lang==='ka'?'წინასწარი შეკვეთა':'Pre-order'}</button>
+          <span class="status ${isOut ? 'out-stock' : isAvail ? 'in-stock' : ''}">${escHtml(productStatusLabel(p))}</span>
+          <div class="purchase-modes">
+            <button type="button" class="pm-btn ${isOut ? 'blocked' : isAvail ? 'green' : ''} ${mode==='local' ? 'selected' : ''}" onclick="setPurchaseMode('${escHtml(key)}','local')" ${isOut ? 'disabled' : ''}>${lang==='ka'?'ადგილზე შეძენა':'Local purchase'}</button>
+            <button type="button" class="pm-btn ${mode==='preorder' ? 'selected' : ''}" onclick="setPurchaseMode('${escHtml(key)}','preorder')">${lang==='ka'?'წინასწარი შეკვეთა':'Pre-order'}</button>
           </div>
 
           <div class="add-row">
@@ -446,6 +471,12 @@ function addDraftToCart(key){
   filterProducts();
 }
 
+function stepCart(key, delta){
+  const next = roundKg((cart[key] || 0) + delta);
+  if (next < 0.1) return; // use × to remove the item
+  changeCartQty(key, next);
+}
+
 function changeCartQty(key, newQty){
   const q = roundKg(newQty);
   if (q <= 0) delete cart[key];
@@ -510,11 +541,19 @@ function renderCartModal(){
           <span style="font-size:12px;color:#68756e">${unitPrice.toFixed(2)} ₾ / ${t('kg')} → <b>${amount.toFixed(2)} ₾</b></span><br><span style="font-size:11px;color:#68756e">${mode==='local'?(lang==='ka'?'ადგილზე შეძენა':'Local purchase'):(lang==='ka'?'წინასწარი შეკვეთა':'Pre-order')}</span>
         </div>
         <div class="qty">
-          <button type="button" onclick="changeCartQty('${escHtml(prod.en)}',${qty - 0.1})">−</button>
-          <input type="number" min="0" step="0.1" value="${qty}" onchange="changeCartQty('${escHtml(prod.en)}',this.value)">
-          <span class="unit">${t('kg')}</span>
-          <button type="button" onclick="changeCartQty('${escHtml(prod.en)}',${qty + 0.1})">+</button>
-          <button type="button" onclick="changeCartQty('${escHtml(prod.en)}',0)">×</button>
+          <div class="cart-units">
+            <div class="unit-control">
+              <button type="button" onclick="stepCart('${escHtml(prod.en)}',-1)">−</button>
+              <div class="unit-value">${Math.floor(qty)}<span class="unit-label">${t('kg')}</span></div>
+              <button type="button" onclick="stepCart('${escHtml(prod.en)}',1)">+</button>
+            </div>
+            <div class="unit-control">
+              <button type="button" onclick="stepCart('${escHtml(prod.en)}',-0.1)">−</button>
+              <div class="unit-value">${Math.round((qty - Math.floor(qty)) * 1000)}<span class="unit-label">${t('g')}</span></div>
+              <button type="button" onclick="stepCart('${escHtml(prod.en)}',0.1)">+</button>
+            </div>
+          </div>
+          <button type="button" title="${lang==='ka'?'წაშლა':'Remove'}" onclick="changeCartQty('${escHtml(prod.en)}',0)">×</button>
         </div>
       </div>
     `;

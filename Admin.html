@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div class="grid"><div><label>English name</label><input id="en"></div><div><label>Georgian name</label><input id="ka"></div>
 <div><label>Price (GEL/kg)</label><input id="price" type="number" min="0" step="0.01"></div>
 <div><label>Category</label><select id="category"><option value="vegetable">Vegetable</option><option value="fruit">Fruit</option></select></div>
-<div><label>Status</label><select id="status"><option>PRE-ORDER</option><option>AVAILABLE</option><option>OUT OF STOCK</option></select></div>
+<div><label>Status</label><select id="status"><option value="AVAILABLE">მარაგშია / In stock</option><option value="OUT OF STOCK">არ არის მარაგში / Out of stock</option></select></div>
 <div><label>Display order</label><input id="sortOrder" type="number"></div>
 <div><label>აღწერა ქართულად</label><textarea id="descriptionKa" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
 <div><label>Description in English</label><textarea id="descriptionEn" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
@@ -70,14 +70,15 @@ function showTab(t){
 }
 function loadProducts(){call('listProducts',{}).then(r=>{products=r.products||[];document.getElementById('productRows').innerHTML=products.map(p=>
  `<tr><td><div class="product">${p.image?`<img src="${esc(p.image)}" alt="">`:''}<div><b>${esc(p.en)}</b><br><span class="muted">${esc(p.ka)}</span></div></div></td>
- <td>${Number(p.price).toFixed(2)}</td><td>${esc(p.category)}</td><td>${esc(p.status)}</td><td>${p.active?'Yes':'No'}</td>
+ <td>${Number(p.price).toFixed(2)}</td><td>${esc(p.category)}</td><td>${p.status==='AVAILABLE'?'მარაგშია':'არ არის მარაგში'}</td><td>${p.active?'Yes':'No'}</td>
  <td><div class="actions"><button class="secondary" onclick="editProduct('${esc(p.id)}')">Edit</button><button class="danger" onclick="removeProduct('${esc(p.id)}')">Delete</button></div></td></tr>`).join('');
  }).catch(e=>say(e.message));}
-function newProduct(){fill({id:'',en:'',ka:'',price:'',category:'vegetable',status:'PRE-ORDER',active:true,image:'',sortOrder:products.length+1});}
+function newProduct(){fill({id:'',en:'',ka:'',price:'',category:'vegetable',status:'OUT OF STOCK',active:true,image:'',sortOrder:products.length+1});}
 function editProduct(id){fill(products.find(p=>p.id===id)||{});}
 function fill(p){
  document.getElementById('editor').classList.remove('hidden');
  ['id','en','ka','price','category','status','sortOrder'].forEach(k=>document.getElementById(k==='id'?'pid':k).value=p[k]??'');
+ document.getElementById('status').value=p.status==='AVAILABLE'?'AVAILABLE':'OUT OF STOCK';
  document.getElementById('descriptionKa').value=p.descriptionKa||'';document.getElementById('descriptionEn').value=p.descriptionEn||'';
  document.getElementById('active').checked=p.active!==false;imageUrl=p.image||'';
  document.getElementById('imageState').textContent=imageUrl?'Current image saved. Choose a new file to replace it.':'No image selected.';
