@@ -102,7 +102,7 @@ export default function Catalog() {
             <div key={p.key} className="animate-fade-in [contain-intrinsic-size:auto_30rem] [content-visibility:auto]">
               <ProductCard
                 product={p}
-                draft={draftOf(drafts, p)}
+                draft={draftOf(drafts, p, modeOf(selected, p))}
                 mode={modeOf(selected, p)}
                 inCartLocal={qtyInCart(cart, p.key, 'local')}
                 inCartPreorder={qtyInCart(cart, p.key, 'preorder')}

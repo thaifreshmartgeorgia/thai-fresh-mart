@@ -48,7 +48,7 @@ function decodeCart(raw: string): CartMap {
 /** Cart survives reloads (localStorage). Prices are always recalculated from the live catalogue. */
 export const $cart = persistentAtom<CartMap>('tfm:cart', {}, { encode: JSON.stringify, decode: decodeCart });
 
-/** Per-product choices on the cards (not persisted). */
+/** Per-card choices (not persisted). Drafts are kept per product + mode, so each mode has its own amount. */
 export const $drafts = atom<Record<string, number>>({});
 export const $selectedModes = atom<Record<string, PurchaseMode>>({});
 
@@ -71,7 +71,8 @@ export const $cartSummary = computed($cartLines, (lines) => ({
 
 // ---- Selectors ----------------------------------------------------------
 
-export const draftOf = (drafts: Record<string, number>, p: Product) => drafts[p.key] ?? DEFAULT_QTY_KG;
+export const draftOf = (drafts: Record<string, number>, p: Product, mode: PurchaseMode) =>
+  drafts[lineId(p.key, mode)] ?? DEFAULT_QTY_KG;
 
 export const modeOf = (selected: Record<string, PurchaseMode>, p: Product) => resolveMode(p, selected[p.key]);
 
@@ -80,8 +81,9 @@ export const qtyInCart = (cart: CartMap, key: string, mode: PurchaseMode) => car
 // ---- Actions ------------------------------------------------------------
 
 export function stepDraft(p: Product, delta: number) {
+  const mode = modeOf($selectedModes.get(), p);
   const drafts = $drafts.get();
-  $drafts.set({ ...drafts, [p.key]: stepQty(draftOf(drafts, p), delta, 0) });
+  $drafts.set({ ...drafts, [lineId(p.key, mode)]: stepQty(draftOf(drafts, p, mode), delta, 0) });
 }
 
 /** Card toggle: only chooses which line the next "Add" goes to. */
@@ -90,10 +92,14 @@ export function setMode(p: Product, mode: PurchaseMode) {
 }
 
 export function addToCart(p: Product) {
-  const qty = draftOf($drafts.get(), p);
-  if (qty <= 0) return;
   const mode = modeOf($selectedModes.get(), p);
   const id = lineId(p.key, mode);
+  const drafts = $drafts.get();
+  const qty = draftOf(drafts, p, mode);
+  if (qty <= 0) return;
+  // Once added, the card's amount goes back to the default for the next addition.
+  const { [id]: _added, ...restDrafts } = drafts;
+  $drafts.set(restDrafts);
   const cart = $cart.get();
   $cart.set({ ...cart, [id]: { key: p.key, mode, qty: roundKg((cart[id]?.qty ?? 0) + qty) } });
 }
