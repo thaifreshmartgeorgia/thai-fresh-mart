@@ -20,7 +20,7 @@ export function PurchaseModeToggle({ product, mode, onChange, compact, className
   const { t } = useT();
   const base = cn(
     'flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border font-semibold transition-all duration-200',
-    compact ? 'h-7 px-2 text-[10px]' : 'h-8 px-2 text-[11px]',
+    compact ? 'h-7 px-2 text-[10px]' : 'h-[2.125rem] px-2 text-[11px]',
   );
   const selected = 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25';
 

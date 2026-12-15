@@ -22,8 +22,8 @@ const openDescription = (p: { key: string }) => $descriptionKey.set(p.key);
 
 function SkeletonCard() {
   return (
-    <div className="animate-pulse rounded-[1.4rem] bg-white p-1.5 ring-1 ring-black/5">
-      <div className="aspect-[5/4] rounded-[1.1rem] bg-black/5" />
+    <div className="animate-pulse rounded-[1.6rem] bg-white p-2 ring-1 ring-black/5">
+      <div className="aspect-[16/11] rounded-[1.25rem] bg-black/5" />
       <div className="space-y-2.5 p-2">
         <div className="h-2.5 w-1/3 rounded-full bg-black/5" />
         <div className="h-4 w-2/3 rounded-full bg-black/10" />
@@ -89,15 +89,15 @@ export default function Catalog() {
       )}
 
       {catalog.status === 'loading' ? (
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {Array.from({ length: 6 }, (_, i) => (
             <SkeletonCard key={i} />
           ))}
         </div>
       ) : visible.length === 0 ? (
         <p className="py-16 text-center text-muted">{t('noResults')}</p>
       ) : (
-        <motion.div layout className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <motion.div layout className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((p, i) => (
               <motion.div

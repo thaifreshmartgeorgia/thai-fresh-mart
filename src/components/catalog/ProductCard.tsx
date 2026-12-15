@@ -29,8 +29,8 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
   const { kg, g } = splitKg(draft);
 
   return (
-    <article className="@container group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white p-1.5 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,61,46,0.35)]">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-[1.1rem] bg-gradient-to-b from-[#f7f6f1] to-[#efede4]">
+    <article className="@container group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white p-2 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,61,46,0.35)]">
+      <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] bg-gradient-to-b from-[#f7f6f1] to-[#efede4]">
         {p.image ? (
           <img
             src={p.image}
@@ -63,15 +63,15 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
         </AnimatePresence>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 px-1.5 pt-2.5 pb-1">
+      <div className="flex flex-1 flex-col gap-2.5 px-2 pt-3 pb-1.5">
         <div>
-          <p className="truncate text-[11px] font-medium tracking-wide text-muted">{secondaryName(p, locale)}</p>
-          <h3 className="font-display text-[15px] leading-tight font-bold text-ink line-clamp-2 @[15rem]:text-base">{name}</h3>
+          <p className="truncate text-xs font-medium tracking-wide text-muted">{secondaryName(p, locale)}</p>
+          <h3 className="font-display text-base leading-tight font-bold text-ink line-clamp-2 @[18rem]:text-[17px]">{name}</h3>
         </div>
 
         <div className="flex items-end justify-between gap-2">
           <p className="flex flex-wrap items-baseline gap-x-1.5">
-            <span className="font-display text-lg font-extrabold text-brand @[15rem]:text-xl tabular-nums">{formatGel(price)}</span>
+            <span className="font-display text-xl font-extrabold text-brand @[18rem]:text-[22px] tabular-nums">{formatGel(price)}</span>
             {discounted && <span className="text-xs text-muted line-through tabular-nums">{formatGel(p.price)}</span>}
             <span className="text-xs text-muted">{t('perKg')}</span>
           </p>
@@ -98,7 +98,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
             incrementLabel={`+ 100 ${t('g')}`}
           />
         </div>
-        <Button size="md" className="w-full" disabled={draft <= 0} onClick={() => onAdd(p)}>
+        <Button size="md" className="h-11 w-full" disabled={draft <= 0} onClick={() => onAdd(p)}>
           <ShoppingBag className="size-4" /> {t('add')}
         </Button>
       </div>
