@@ -41,10 +41,13 @@ export function Overlay({ open, onClose, title, closeLabel, variant, children, f
       {open && (
         <div className={cn('fixed inset-0 z-50 flex', isSheet ? 'justify-end' : 'items-center justify-center p-4')}>
           <motion.div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            className="absolute inset-0"
+            // Animate the blur and tint themselves, not opacity: Chrome can drop
+            // backdrop-filter on an element whose opacity is being animated.
+            initial={{ backdropFilter: 'blur(0px)', backgroundColor: 'rgba(14, 26, 20, 0)' }}
+            animate={{ backdropFilter: 'blur(8px)', backgroundColor: 'rgba(14, 26, 20, 0.4)' }}
+            exit={{ backdropFilter: 'blur(0px)', backgroundColor: 'rgba(14, 26, 20, 0)' }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
           />
           <motion.div
@@ -53,7 +56,7 @@ export function Overlay({ open, onClose, title, closeLabel, variant, children, f
             aria-modal="true"
             tabIndex={-1}
             className={cn(
-              'relative flex flex-col bg-paper shadow-2xl outline-none',
+              'relative isolate flex flex-col bg-paper shadow-2xl outline-none',
               isSheet
                 ? 'h-full w-full max-w-md sm:rounded-l-[2rem]'
                 : 'max-h-[85vh] w-full max-w-lg rounded-[2rem]',
