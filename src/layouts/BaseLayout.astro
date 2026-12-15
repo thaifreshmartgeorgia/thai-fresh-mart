@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/noto-sans-georgian';
+import '@fontsource-variable/bricolage-grotesque';
+import '@/styles/global.css';
+import { SITE } from '@/config/site';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${SITE.name} — აზიური ბოსტნეული და ტროპიკული ხილი`,
+  description = 'შერჩეული ახალი აზიური ბოსტნეული და ტროპიკული ხილი თქვენი ბიზნესისთვის — THAI FRESH MART.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="ka" data-lang="ka" data-mode="fresh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f3d2e" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(withBase('images/40.jpg'), Astro.site)} />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <!-- Apply the saved language before first paint (no flash of the wrong language). -->
+    <script is:inline>
+      try {
+        var l = localStorage.getItem('tfm:locale');
+        if (l === 'en' || l === 'ka') {
+          document.documentElement.lang = l;
+          document.documentElement.dataset.lang = l;
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <slot />
+  </body>
+</html>

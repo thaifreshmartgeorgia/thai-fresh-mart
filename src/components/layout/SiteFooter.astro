@@ -1,0 +1,13 @@
+---
+import T from '@/components/i18n/T.astro';
+import { withBase } from '@/lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="px-3 pb-3 sm:px-5">
+  <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 rounded-[2rem] bg-ink px-6 py-10 text-center text-white/70">
+    <img src={withBase('favicon.svg')} alt="" class="size-10 rounded-xl" />
+    <p class="font-display text-lg font-extrabold tracking-[0.14em] text-white">THAI FRESH MART</p>
+    <p class="max-w-md text-sm"><T k="footer" /></p>
+    <p class="text-xs text-white/40">© {year} THAI FRESH MART</p>
+  </div>
+</footer>

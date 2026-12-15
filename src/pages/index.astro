@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import MobileModeSwitch from '@/components/layout/MobileModeSwitch';
+import Hero from '@/components/sections/Hero.astro';
+import Perks from '@/components/sections/Perks.astro';
+import Marquee from '@/components/sections/Marquee.astro';
+import CatalogSection from '@/components/sections/CatalogSection.astro';
+import MarketSection from '@/components/sections/MarketSection.astro';
+import CartSheet from '@/components/cart/CartSheet';
+import DescriptionDialog from '@/components/product/DescriptionDialog';
+---
+<BaseLayout>
+  <SiteHeader />
+  <div class="mx-3 mt-3 rounded-full bg-brand p-1 transition-colors duration-500 sm:mx-5 md:hidden">
+    <MobileModeSwitch client:only="react"><div slot="fallback" class="h-10"></div></MobileModeSwitch>
+  </div>
+  <main>
+    <Hero />
+    <Perks />
+    <Marquee />
+    <CatalogSection />
+    <MarketSection />
+  </main>
+  <SiteFooter />
+  <CartSheet client:only="react" />
+  <DescriptionDialog client:only="react" />
+</BaseLayout>

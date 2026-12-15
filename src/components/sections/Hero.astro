@@ -1,0 +1,67 @@
+---
+import { ArrowRight, BadgePercent, Sparkles, Truck } from 'lucide-react';
+import T from '@/components/i18n/T.astro';
+import { withBase } from '@/lib/url';
+
+const tiles = [
+  { src: 'images/40.jpg', cls: 'col-span-2 row-span-2 rotate-[-2deg]' },
+  { src: 'images/50.jpg', cls: 'rotate-[3deg]' },
+  { src: 'images/01.jpg', cls: 'rotate-[-3deg]' },
+  { src: 'images/20.jpg', cls: 'rotate-[2deg]' },
+  { src: 'images/49.jpg', cls: 'rotate-[-2deg]' },
+  { src: 'images/45.jpg', cls: 'rotate-[3deg]' },
+];
+---
+<section class="px-3 pt-4 sm:px-5">
+  <div class="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] bg-brand px-6 py-12 text-white transition-colors duration-500 sm:px-12 sm:py-16 lg:py-20">
+    <!-- aurora background -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute -top-1/3 -left-1/4 size-[38rem] animate-aurora rounded-full bg-accent/25 blur-[120px]"></div>
+      <div class="absolute -right-1/4 -bottom-1/2 size-[42rem] animate-aurora rounded-full bg-emerald-400/20 blur-[130px] [animation-delay:-7s]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.08)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
+    </div>
+
+    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-accent ring-1 ring-white/15 backdrop-blur">
+          <Sparkles className="size-3.5" /> <T k="heroKicker" />
+        </p>
+        <h1 class="mt-6 font-display text-[clamp(2.3rem,5.4vw,4.4rem)] leading-[1.02] font-extrabold tracking-tight text-balance">
+          <T k="heroTitleA" />
+          <span class="block bg-gradient-to-r from-accent via-lime-200 to-emerald-200 bg-clip-text text-transparent"><T k="heroTitleB" /></span>
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"><T k="heroText" /></p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#catalog" class="group inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-bold text-accent-ink shadow-[0_10px_30px_-10px] shadow-accent transition hover:brightness-95 active:scale-[0.98]">
+            <T k="heroCta" /> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
+          <a href="#perks" class="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
+            <T k="heroCta2" />
+          </a>
+        </div>
+        <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
+          <div><dt class="text-xs text-white/60"><T k="heroStatProducts" /></dt><dd class="font-display text-2xl font-extrabold">50+</dd></div>
+          <div><dt class="text-xs text-white/60"><T k="heroStatDelivery" /></dt><dd class="font-display text-2xl font-extrabold"><T k="heroStatFree" /></dd></div>
+          <div><dt class="text-xs text-white/60"><T k="heroStatPreorder" /></dt><dd class="font-display text-2xl font-extrabold text-accent">−5 ₾</dd></div>
+        </dl>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="grid grid-cols-3 grid-rows-3 gap-3 sm:gap-4">
+          {tiles.map((t) => (
+            <div class={`overflow-hidden rounded-[1.6rem] bg-white p-2 shadow-2xl shadow-black/25 transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] ${t.cls}`}>
+              <img src={withBase(t.src)} alt="" class="aspect-square size-full object-contain" loading="eager" />
+            </div>
+          ))}
+        </div>
+        <div class="absolute -bottom-6 -left-3 hidden animate-float items-center sm:flex gap-3 rounded-2xl bg-white/90 px-4 py-3 text-ink shadow-xl ring-1 ring-black/5 backdrop-blur sm:-left-8">
+          <span class="grid size-10 place-items-center rounded-xl bg-brand text-accent"><Truck className="size-5" /></span>
+          <span class="text-sm leading-tight font-bold"><T k="perkFreeTitle" /></span>
+        </div>
+        <div class="absolute -top-4 -right-2 flex animate-float items-center gap-2 rounded-2xl bg-accent px-4 py-3 text-accent-ink shadow-xl [animation-delay:-3s] sm:-right-6">
+          <BadgePercent className="size-5" /><span class="text-sm font-extrabold">−5 ₾/kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

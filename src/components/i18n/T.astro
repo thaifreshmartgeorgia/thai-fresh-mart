@@ -1,0 +1,11 @@
+---
+// Renders a message in both languages; global.css shows the active one.
+// (Static pages cannot re-render, so switching language is instant and flicker-free.)
+import { dictionary, type MessageKey } from '@/i18n/dictionary';
+
+interface Props {
+  k: MessageKey;
+}
+const { k } = Astro.props;
+---
+<span data-l="ka">{dictionary.ka[k]}</span><span data-l="en">{dictionary.en[k]}</span>
