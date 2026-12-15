@@ -9,14 +9,9 @@
   --color-paper: #f5f3ec;
   --color-line: #e6e2d6;
 
-  --animate-marquee: marquee 45s linear infinite;
   --animate-aurora: aurora 14s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
   @keyframes aurora {
     0% { transform: translate3d(-8%, -6%, 0) scale(1); }
     100% { transform: translate3d(8%, 6%, 0) scale(1.15); }

@@ -25,7 +25,7 @@ src/
   components/
     ui/        reusable primitives: Button, Segmented, Stepper, Overlay (sheet/dialog)
     layout/    header, footer
-    sections/  static page sections (hero, perks, marquee, market)
+    sections/  static page sections (hero, perks, market)
     catalog/   product grid, card, stock badge, purchase-mode toggle
     cart/      cart sheet and checkout form
     product/   description dialog
