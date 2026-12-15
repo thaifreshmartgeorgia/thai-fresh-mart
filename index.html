@@ -94,6 +94,10 @@ footer{background:#102b20;color:#e6f1e9;padding:32px 20px;text-align:center;lett
 .status{border:1px solid transparent}
 .status.in-stock{background:#eaf6ee;border-color:#a9d9ba;color:#1f6b42}
 .status.out-stock{background:#fdf2f1;border-color:#efc4bf;color:#b4463d}
+.status.pre-only{background:#eaf6ee;border-color:#a9d9ba;color:#1f6b42}
+.status-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:3px 0 13px}
+.status-row .status{margin:0}
+.status-arrow{font-size:12px;color:#9aa49c;line-height:1}
 .purchase-modes{display:flex;gap:5px;width:100%;margin:4px 0 9px}
 .product .pm-btn{flex:1;padding:7px 5px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#445;font-size:11px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
 .product .pm-btn.selected{background:#2f7d4f;border-color:#2f7d4f;color:#fff}
@@ -398,7 +402,9 @@ function renderGrid(list){
             <span>${t('kgPrice')}</span>
           </div>
 
-          <span class="status ${isOut ? 'out-stock' : isAvail ? 'in-stock' : ''}">${escHtml(productStatusLabel(p))}</span>
+          ${isAvail
+            ? `<span class="status in-stock">${lang==='ka'?'მარაგშია':'IN STOCK'}</span>`
+            : `<div class="status-row"><span class="status out-stock">${lang==='ka'?'ამოწურულია':'OUT OF STOCK'}</span><span class="status-arrow">→</span><span class="status pre-only">${lang==='ka'?'მხოლოდ წინასწარი შეკვეთა':'PRE-ORDER ONLY'}</span></div>`}
           <div class="purchase-modes">
             <button type="button" class="pm-btn ${isOut ? 'blocked' : isAvail ? 'green' : ''} ${mode==='local' ? 'selected' : ''}" onclick="setPurchaseMode('${escHtml(key)}','local')" ${isOut ? 'disabled' : ''}>${lang==='ka'?'ადგილზე შეძენა':'Local purchase'}</button>
             <button type="button" class="pm-btn ${mode==='preorder' ? 'selected' : ''}" onclick="setPurchaseMode('${escHtml(key)}','preorder')">${lang==='ka'?'წინასწარი შეკვეთა':'Pre-order'}</button>
