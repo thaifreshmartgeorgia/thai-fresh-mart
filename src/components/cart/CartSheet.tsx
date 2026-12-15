@@ -35,14 +35,25 @@ export default function CartSheet() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 cursor-pointer items-center gap-4 rounded-full bg-brand py-2 pr-2 pl-5 text-white shadow-2xl shadow-brand/40 ring-1 ring-white/10 transition-transform hover:scale-[1.02]"
+            aria-label={`${t('cart')}: ${count} ${t('products')}, ${totalKg} ${t('kg')}, ${formatGel(totalGel)}`}
+            className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 cursor-pointer items-center gap-2.5 rounded-full bg-brand py-1.5 pr-1.5 pl-3 whitespace-nowrap text-white shadow-xl shadow-brand/30 ring-1 ring-white/10 transition-transform hover:scale-[1.02] sm:bottom-5 sm:gap-4 sm:py-2 sm:pr-2 sm:pl-5"
           >
-            <span className="flex items-center gap-2 text-sm font-semibold">
-              <ShoppingBag className="size-4" />
-              {count} {t('products')} · {totalKg} {t('kg')}
+            <span className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
+              <span className="relative">
+                <ShoppingBag className="size-4" />
+                <span className="absolute -top-1.5 -right-2 grid size-4 place-items-center rounded-full bg-accent text-[9px] font-extrabold text-accent-ink sm:hidden">
+                  {count}
+                </span>
+              </span>
+              <span className="hidden sm:inline">
+                {count} {t('products')} ·
+              </span>
+              <span className="pl-1 tabular-nums sm:pl-0">
+                {totalKg} {t('kg')}
+              </span>
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-extrabold text-accent-ink tabular-nums">
-              {formatGel(totalGel)} <ArrowRight className="size-4" />
+            <span className="flex items-center gap-1 rounded-full bg-accent px-3 py-1.5 text-xs font-extrabold text-accent-ink tabular-nums sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm">
+              {formatGel(totalGel)} <ArrowRight className="size-3.5 sm:size-4" />
             </span>
           </motion.button>
         )}
