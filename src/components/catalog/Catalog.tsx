@@ -6,7 +6,7 @@ import { matchesFilter, matchesQuery, type CatalogFilter } from '@/domain/produc
 import { useT } from '@/i18n/use-t';
 import type { MessageKey } from '@/i18n/dictionary';
 import { $catalog, loadCatalog } from '@/stores/catalog';
-import { $cart, $drafts, $selectedModes, addToCart, draftOf, modeOf, setMode, stepDraft } from '@/stores/cart';
+import { $cart, $drafts, $selectedModes, addToCart, draftOf, modeOf, qtyInCart, setMode, stepDraft } from '@/stores/cart';
 import { $descriptionKey } from '@/stores/ui';
 import { Segmented } from '@/components/ui/Segmented';
 import { ProductCard } from './ProductCard';
@@ -110,8 +110,9 @@ export default function Catalog() {
                 <ProductCard
                   product={p}
                   draft={draftOf(drafts, p)}
-                  mode={modeOf(selected, cart, p)}
-                  inCart={cart[p.key]?.qty ?? 0}
+                  mode={modeOf(selected, p)}
+                  inCartLocal={qtyInCart(cart, p.key, 'local')}
+                  inCartPreorder={qtyInCart(cart, p.key, 'preorder')}
                   onStep={stepDraft}
                   onMode={setMode}
                   onAdd={addToCart}

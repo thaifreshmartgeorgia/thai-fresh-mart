@@ -7,7 +7,7 @@ import { formatGel } from '@/domain/pricing';
 import { GRAM_STEP, KG_STEP, splitKg } from '@/domain/quantity';
 import { useT } from '@/i18n/use-t';
 import { loadCatalog } from '@/stores/catalog';
-import { $cartLines, $cartSummary, removeFromCart, setMode, stepCartQty } from '@/stores/cart';
+import { $cartLines, $cartSummary, changeLineMode, removeFromCart, stepCartQty } from '@/stores/cart';
 import { $cartOpen, closeCart, openCart } from '@/stores/ui';
 import { Overlay } from '@/components/ui/Overlay';
 import { Stepper } from '@/components/ui/Stepper';
@@ -73,7 +73,7 @@ export default function CartSheet() {
             <AnimatePresence initial={false}>
               {lines.map((l) => {
                 const { kg, g } = splitKg(l.qty);
-                const key = l.product.key;
+                const key = l.id;
                 return (
                   <motion.li
                     key={key}
@@ -105,7 +105,7 @@ export default function CartSheet() {
                       </div>
                     </div>
                     <div className="mt-3 space-y-2">
-                      <PurchaseModeToggle product={l.product} mode={l.mode} onChange={(m) => setMode(l.product, m)} compact />
+                      <PurchaseModeToggle product={l.product} mode={l.mode} onChange={(m) => changeLineMode(key, m)} compact />
                       <div className="grid grid-cols-2 gap-1.5">
                         <Stepper
                           value={kg}

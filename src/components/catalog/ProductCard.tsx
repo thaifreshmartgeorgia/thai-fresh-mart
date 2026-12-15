@@ -9,22 +9,29 @@ import { Stepper } from '@/components/ui/Stepper';
 import { Button } from '@/components/ui/Button';
 import { PurchaseModeToggle } from './PurchaseModeToggle';
 import { StockBadge } from './StockBadge';
+import { cn } from '@/lib/cn';
 
 interface Props {
   product: Product;
   draft: number;
   mode: PurchaseMode;
-  inCart: number;
+  inCartLocal: number;
+  inCartPreorder: number;
   onStep: (p: Product, delta: number) => void;
   onMode: (p: Product, mode: PurchaseMode) => void;
   onAdd: (p: Product) => void;
   onDescription: (p: Product) => void;
 }
 
-export const ProductCard = memo(function ProductCard({ product: p, draft, mode, inCart, onStep, onMode, onAdd, onDescription }: Props) {
+export const ProductCard = memo(function ProductCard({ product: p, draft, mode, inCartLocal, inCartPreorder, onStep, onMode, onAdd, onDescription }: Props) {
   const { t, locale } = useT();
   const name = displayName(p, locale);
+  const inCart = mode === 'local' ? inCartLocal : inCartPreorder;
   const price = unitPrice(p, inCart > 0 ? inCart : draft, mode);
+  const chips = [
+    { mode: 'local' as const, qty: inCartLocal, label: t('modeLocal') },
+    { mode: 'preorder' as const, qty: inCartPreorder, label: t('modePreorder') },
+  ].filter((c) => c.qty > 0);
   const discounted = price < p.price;
   const { kg, g } = splitKg(draft);
 
@@ -49,18 +56,26 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
         >
           <Info className="size-4" /> <span className="hidden @[15rem]:inline">{t('description')}</span>
         </button>
-        <AnimatePresence>
-          {inCart > 0 && (
-            <motion.span
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white shadow"
-            >
-              <Check className="size-3" /> {inCart} {t('kg')}
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
+          <AnimatePresence>
+            {chips.map((c) => (
+              <motion.span
+                key={c.mode}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                title={c.label}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold shadow',
+                  c.mode === 'local' ? 'bg-brand text-white' : 'bg-emerald-600 text-white',
+                )}
+              >
+                <Check className="size-3" /> {c.qty} {t('kg')}
+                {inCartLocal > 0 && inCartPreorder > 0 && <span className="font-medium opacity-80">· {c.label}</span>}
+              </motion.span>
+            ))}
+          </AnimatePresence>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 px-2 pt-3 pb-1.5">

@@ -6,11 +6,15 @@ import { DEFAULT_QTY_KG, MIN_CART_QTY_KG, roundKg, stepQty } from '@/domain/quan
 import { $productsByKey } from './catalog';
 
 export interface CartItem {
+  /** Product key. */
+  key: string;
   qty: number;
   mode: PurchaseMode;
 }
 
 export interface CartLine {
+  /** Unique per product + purchase mode: an in-stock product can be both bought locally and pre-ordered. */
+  id: string;
   product: Product;
   qty: number;
   mode: PurchaseMode;
@@ -20,30 +24,42 @@ export interface CartLine {
 
 type CartMap = Record<string, CartItem>;
 
-/** Cart survives reloads (localStorage). Prices are always recalculated from the live catalogue. */
-export const $cart = persistentAtom<CartMap>('tfm:cart', {}, {
-  encode: JSON.stringify,
-  decode: (raw) => {
-    try {
-      const v = JSON.parse(raw);
-      return v && typeof v === 'object' ? (v as CartMap) : {};
-    } catch {
-      return {};
+export const lineId = (key: string, mode: PurchaseMode) => `${key}::${mode}`;
+
+/** Accepts the current format and the older one-line-per-product format ({ [productKey]: { qty, mode } }). */
+function decodeCart(raw: string): CartMap {
+  try {
+    const v = JSON.parse(raw);
+    if (!v || typeof v !== 'object') return {};
+    const out: CartMap = {};
+    for (const [k, item] of Object.entries(v as Record<string, Partial<CartItem>>)) {
+      if (!item || typeof item.qty !== 'number') continue;
+      const mode: PurchaseMode = item.mode === 'local' ? 'local' : 'preorder';
+      const key = item.key ?? k.split('::')[0];
+      const id = lineId(key, mode);
+      out[id] = { key, mode, qty: roundKg((out[id]?.qty ?? 0) + item.qty) };
     }
-  },
-});
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Cart survives reloads (localStorage). Prices are always recalculated from the live catalogue. */
+export const $cart = persistentAtom<CartMap>('tfm:cart', {}, { encode: JSON.stringify, decode: decodeCart });
 
 /** Per-product choices on the cards (not persisted). */
 export const $drafts = atom<Record<string, number>>({});
 export const $selectedModes = atom<Record<string, PurchaseMode>>({});
 
 export const $cartLines = computed([$cart, $productsByKey], (cart, byKey): CartLine[] =>
-  Object.entries(cart).flatMap(([key, item]) => {
-    const product = byKey.get(key);
+  Object.entries(cart).flatMap(([id, item]) => {
+    const product = byKey.get(item.key);
     const qty = roundKg(item.qty);
     if (!product || qty <= 0) return [];
+    // A local-purchase line whose product has since sold out is shown and priced as a pre-order.
     const mode = resolveMode(product, item.mode);
-    return [{ product, qty, mode, unitPrice: unitPrice(product, qty, mode), total: lineTotal(product, qty, mode) }];
+    return [{ id, product, qty, mode, unitPrice: unitPrice(product, qty, mode), total: lineTotal(product, qty, mode) }];
   }),
 );
 
@@ -57,8 +73,9 @@ export const $cartSummary = computed($cartLines, (lines) => ({
 
 export const draftOf = (drafts: Record<string, number>, p: Product) => drafts[p.key] ?? DEFAULT_QTY_KG;
 
-export const modeOf = (selected: Record<string, PurchaseMode>, cart: CartMap, p: Product) =>
-  resolveMode(p, selected[p.key] ?? cart[p.key]?.mode);
+export const modeOf = (selected: Record<string, PurchaseMode>, p: Product) => resolveMode(p, selected[p.key]);
+
+export const qtyInCart = (cart: CartMap, key: string, mode: PurchaseMode) => cart[lineId(key, mode)]?.qty ?? 0;
 
 // ---- Actions ------------------------------------------------------------
 
@@ -67,30 +84,39 @@ export function stepDraft(p: Product, delta: number) {
   $drafts.set({ ...drafts, [p.key]: stepQty(draftOf(drafts, p), delta, 0) });
 }
 
+/** Card toggle: only chooses which line the next "Add" goes to. */
 export function setMode(p: Product, mode: PurchaseMode) {
-  const resolved = resolveMode(p, mode);
-  $selectedModes.set({ ...$selectedModes.get(), [p.key]: resolved });
-  const cart = $cart.get();
-  if (cart[p.key]) $cart.set({ ...cart, [p.key]: { ...cart[p.key], mode: resolved } });
+  $selectedModes.set({ ...$selectedModes.get(), [p.key]: resolveMode(p, mode) });
 }
 
 export function addToCart(p: Product) {
   const qty = draftOf($drafts.get(), p);
   if (qty <= 0) return;
+  const mode = modeOf($selectedModes.get(), p);
+  const id = lineId(p.key, mode);
   const cart = $cart.get();
-  const mode = modeOf($selectedModes.get(), cart, p);
-  $cart.set({ ...cart, [p.key]: { qty: roundKg((cart[p.key]?.qty ?? 0) + qty), mode } });
+  $cart.set({ ...cart, [id]: { key: p.key, mode, qty: roundKg((cart[id]?.qty ?? 0) + qty) } });
 }
 
-export function stepCartQty(key: string, delta: number) {
+/** Cart toggle: moves a line to the other mode, merging with that line if it already exists. */
+export function changeLineMode(id: string, mode: PurchaseMode) {
   const cart = $cart.get();
-  const item = cart[key];
+  const item = cart[id];
+  if (!item || item.mode === mode) return;
+  const { [id]: _moved, ...rest } = cart;
+  const target = lineId(item.key, mode);
+  $cart.set({ ...rest, [target]: { key: item.key, mode, qty: roundKg((rest[target]?.qty ?? 0) + item.qty) } });
+}
+
+export function stepCartQty(id: string, delta: number) {
+  const cart = $cart.get();
+  const item = cart[id];
   if (!item) return;
-  $cart.set({ ...cart, [key]: { ...item, qty: stepQty(item.qty, delta, MIN_CART_QTY_KG) } });
+  $cart.set({ ...cart, [id]: { ...item, qty: stepQty(item.qty, delta, MIN_CART_QTY_KG) } });
 }
 
-export function removeFromCart(key: string) {
-  const { [key]: _removed, ...rest } = $cart.get();
+export function removeFromCart(id: string) {
+  const { [id]: _removed, ...rest } = $cart.get();
   $cart.set(rest);
 }
 
