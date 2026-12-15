@@ -8,6 +8,7 @@ interface Props {
   mode: PurchaseMode;
   onChange: (mode: PurchaseMode) => void;
   compact?: boolean;
+  className?: string;
 }
 
 /**
@@ -15,16 +16,16 @@ interface Props {
  * Out of stock: local purchase is blocked (pale red), pre-order is selected (green).
  * In stock: both available, local purchase gets a green outline.
  */
-export function PurchaseModeToggle({ product, mode, onChange, compact }: Props) {
+export function PurchaseModeToggle({ product, mode, onChange, compact, className }: Props) {
   const { t } = useT();
   const base = cn(
     'flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border font-semibold transition-all duration-200',
-    compact ? 'h-7 px-2 text-[10px]' : 'h-9 px-2 text-xs',
+    compact ? 'h-7 px-2 text-[10px]' : 'h-8 px-2 text-[11px]',
   );
   const selected = 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/25';
 
   return (
-    <div className="flex w-full gap-1.5">
+    <div className={cn('flex w-full gap-1.5', className)}>
       <button
         type="button"
         disabled={!product.inStock}

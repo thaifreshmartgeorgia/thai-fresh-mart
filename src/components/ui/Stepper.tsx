@@ -17,7 +17,7 @@ export function Stepper({ value, unit, onDecrement, onIncrement, decrementLabel,
   const btn =
     'grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-brand transition hover:bg-brand hover:text-white active:scale-90 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none';
   return (
-    <div className={cn('flex h-10 min-w-0 items-center justify-between gap-1 rounded-full bg-black/[0.04] px-1.5', className)}>
+    <div className={cn('flex h-9 min-w-0 items-center justify-between gap-1 rounded-full bg-black/[0.04] px-1.5', className)}>
       <button type="button" className={btn} onClick={onDecrement} aria-label={decrementLabel}>
         <Minus className="size-3.5" strokeWidth={2.5} />
       </button>

@@ -22,14 +22,14 @@ const openDescription = (p: { key: string }) => $descriptionKey.set(p.key);
 
 function SkeletonCard() {
   return (
-    <div className="animate-pulse rounded-[1.75rem] bg-white p-2 ring-1 ring-black/5">
-      <div className="aspect-[4/3] rounded-[1.35rem] bg-black/5" />
-      <div className="space-y-3 p-3">
-        <div className="h-3 w-1/3 rounded-full bg-black/5" />
-        <div className="h-5 w-2/3 rounded-full bg-black/10" />
-        <div className="h-7 w-1/2 rounded-full bg-black/5" />
-        <div className="h-9 rounded-xl bg-black/5" />
-        <div className="h-12 rounded-full bg-black/10" />
+    <div className="animate-pulse rounded-[1.4rem] bg-white p-1.5 ring-1 ring-black/5">
+      <div className="aspect-[5/4] rounded-[1.1rem] bg-black/5" />
+      <div className="space-y-2.5 p-2">
+        <div className="h-2.5 w-1/3 rounded-full bg-black/5" />
+        <div className="h-4 w-2/3 rounded-full bg-black/10" />
+        <div className="h-5 w-1/2 rounded-full bg-black/5" />
+        <div className="h-8 rounded-xl bg-black/5" />
+        <div className="h-10 rounded-full bg-black/10" />
       </div>
     </div>
   );
@@ -53,7 +53,7 @@ export default function Catalog() {
 
   return (
     <div>
-      <div className="sticky top-[4.5rem] z-20 -mx-4 mb-6 flex flex-col gap-3 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-full sm:px-2 lg:flex-row lg:items-center">
+      <div className="sticky top-[4.5rem] z-20 -mx-4 mb-4 flex flex-col gap-2 bg-paper/85 px-4 py-2.5 backdrop-blur-xl sm:mx-0 sm:rounded-full sm:px-2 lg:flex-row lg:items-center">
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
           <Segmented<CatalogFilter>
             id="filter"
@@ -72,7 +72,7 @@ export default function Catalog() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('search')}
-            className="h-11 w-full rounded-full border-0 bg-white pr-4 pl-11 text-sm ring-1 ring-black/5 transition outline-none placeholder:text-muted focus:ring-2 focus:ring-brand/30"
+            className="h-10 w-full rounded-full border-0 bg-white pr-4 pl-11 text-sm ring-1 ring-black/5 transition outline-none placeholder:text-muted focus:ring-2 focus:ring-brand/30"
           />
         </label>
         {catalog.status !== 'loading' && (
@@ -89,15 +89,15 @@ export default function Catalog() {
       )}
 
       {catalog.status === 'loading' ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {Array.from({ length: 8 }, (_, i) => (
             <SkeletonCard key={i} />
           ))}
         </div>
       ) : visible.length === 0 ? (
         <p className="py-16 text-center text-muted">{t('noResults')}</p>
       ) : (
-        <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <motion.div layout className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {visible.map((p, i) => (
               <motion.div

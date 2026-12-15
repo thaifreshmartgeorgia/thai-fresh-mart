@@ -29,24 +29,25 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
   const { kg, g } = splitKg(draft);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white p-2 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(15,61,46,0.35)]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-[#f7f6f1] to-[#efede4]">
+    <article className="@container group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] bg-white p-1.5 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,61,46,0.35)]">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-[1.1rem] bg-gradient-to-b from-[#f7f6f1] to-[#efede4]">
         {p.image ? (
           <img
             src={p.image}
             alt={name}
             loading="lazy"
             decoding="async"
-            className="size-full object-contain p-4 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
+            className="size-full object-contain p-3 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
             onError={(e) => (e.currentTarget.style.opacity = '0.2')}
           />
         ) : null}
         <button
           type="button"
           onClick={() => onDescription(p)}
-          className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/85 py-1.5 pr-3 pl-1.5 text-[11px] font-bold text-brand shadow-sm ring-1 ring-black/5 backdrop-blur transition hover:bg-brand hover:text-white"
+          aria-label={t('description')}
+          className="absolute top-2 right-2 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/85 p-1 text-[10px] @[15rem]:pr-2.5 font-bold text-brand shadow-sm ring-1 ring-black/5 backdrop-blur transition hover:bg-brand hover:text-white"
         >
-          <Info className="size-4" /> {t('description')}
+          <Info className="size-4" /> <span className="hidden @[15rem]:inline">{t('description')}</span>
         </button>
         <AnimatePresence>
           {inCart > 0 && (
@@ -54,7 +55,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white shadow"
+              className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white shadow"
             >
               <Check className="size-3" /> {inCart} {t('kg')}
             </motion.span>
@@ -62,24 +63,24 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
         </AnimatePresence>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 px-2.5 pt-3.5 pb-2">
+      <div className="flex flex-1 flex-col gap-2 px-1.5 pt-2.5 pb-1">
         <div>
-          <p className="text-xs font-medium tracking-wide text-muted">{secondaryName(p, locale)}</p>
-          <h3 className="mt-0.5 font-display text-lg leading-snug font-bold text-ink">{name}</h3>
+          <p className="truncate text-[11px] font-medium tracking-wide text-muted">{secondaryName(p, locale)}</p>
+          <h3 className="font-display text-[15px] leading-tight font-bold text-ink line-clamp-2 @[15rem]:text-base">{name}</h3>
         </div>
 
         <div className="flex items-end justify-between gap-2">
-          <p className="flex items-baseline gap-1.5">
-            <span className="font-display text-2xl font-extrabold text-brand tabular-nums">{formatGel(price)}</span>
-            {discounted && <span className="text-sm text-muted line-through tabular-nums">{formatGel(p.price)}</span>}
+          <p className="flex flex-wrap items-baseline gap-x-1.5">
+            <span className="font-display text-lg font-extrabold text-brand @[15rem]:text-xl tabular-nums">{formatGel(price)}</span>
+            {discounted && <span className="text-xs text-muted line-through tabular-nums">{formatGel(p.price)}</span>}
             <span className="text-xs text-muted">{t('perKg')}</span>
           </p>
         </div>
 
         <StockBadge inStock={p.inStock} />
-        <PurchaseModeToggle product={p} mode={mode} onChange={(m) => onMode(p, m)} />
+        <PurchaseModeToggle product={p} mode={mode} onChange={(m) => onMode(p, m)} className="flex-col @[15rem]:flex-row" />
 
-        <div className="mt-auto grid grid-cols-2 gap-1.5 pt-1">
+        <div className="mt-auto grid grid-cols-1 gap-1.5 @[15rem]:grid-cols-2">
           <Stepper
             value={kg}
             unit={t('kg')}
@@ -97,7 +98,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
             incrementLabel={`+ 100 ${t('g')}`}
           />
         </div>
-        <Button size="lg" className="w-full" disabled={draft <= 0} onClick={() => onAdd(p)}>
+        <Button size="md" className="w-full" disabled={draft <= 0} onClick={() => onAdd(p)}>
           <ShoppingBag className="size-4" /> {t('add')}
         </Button>
       </div>
