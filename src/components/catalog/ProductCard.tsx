@@ -37,14 +37,14 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
 
   return (
     <article className="@container group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white p-2 ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,61,46,0.35)]">
-      <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] bg-gradient-to-b from-[#f7f6f1] to-[#efede4]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] sm:aspect-[16/11] bg-white ring-1 ring-black/[0.04] ring-inset">
         {p.image ? (
           <img
             src={p.image}
             alt={name}
             loading="lazy"
             decoding="async"
-            className="size-full object-contain p-3 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-110"
+            className="size-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-110"
             onError={(e) => (e.currentTarget.style.opacity = '0.2')}
           />
         ) : null}
@@ -52,7 +52,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
           type="button"
           onClick={() => onDescription(p)}
           aria-label={t('description')}
-          className="absolute top-2 right-2 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/85 p-1 text-[10px] @[15rem]:pr-2.5 font-bold text-brand shadow-sm ring-1 ring-black/5 backdrop-blur transition hover:bg-brand hover:text-white"
+          className="absolute top-2 right-2 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/95 p-1 text-[10px] @[15rem]:pr-2.5 font-bold text-brand shadow-sm ring-1 ring-black/5 transition hover:bg-brand hover:text-white"
         >
           <Info className="size-4" /> <span className="hidden @[15rem]:inline">{t('description')}</span>
         </button>

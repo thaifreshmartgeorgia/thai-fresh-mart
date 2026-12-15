@@ -9,7 +9,7 @@ import T from '@/components/i18n/T.astro';
     <p class="text-sm text-muted"><T k="catalogSub" /></p>
   </div>
   <Catalog client:only="react">
-    <div slot="fallback" class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+    <div slot="fallback" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
       {Array.from({ length: 6 }, () => <div class="h-[27rem] animate-pulse rounded-[1.6rem] bg-white ring-1 ring-black/5"></div>)}
     </div>
   </Catalog>

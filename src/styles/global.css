@@ -9,12 +9,12 @@
   --color-paper: #f5f3ec;
   --color-line: #e6e2d6;
 
-  --animate-aurora: aurora 14s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.35s ease-out both;
 
-  @keyframes aurora {
-    0% { transform: translate3d(-8%, -6%, 0) scale(1); }
-    100% { transform: translate3d(8%, 6%, 0) scale(1.15); }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }

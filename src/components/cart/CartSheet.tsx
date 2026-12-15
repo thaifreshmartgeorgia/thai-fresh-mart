@@ -84,8 +84,8 @@ export default function CartSheet() {
                     className="rounded-3xl bg-white p-3 ring-1 ring-black/5"
                   >
                     <div className="flex gap-3">
-                      <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-[#f3f2ec]">
-                        {l.product.image && <img src={l.product.image} alt="" className="size-full object-contain p-1.5 mix-blend-multiply" />}
+                      <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+                        {l.product.image && <img src={l.product.image} alt="" className="size-full object-contain p-1.5" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">

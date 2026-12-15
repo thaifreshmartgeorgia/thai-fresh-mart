@@ -2,21 +2,27 @@
 import { BadgePercent, Scale, Truck } from 'lucide-react';
 import T from '@/components/i18n/T.astro';
 ---
-<section id="perks" class="mx-auto mt-6 grid max-w-7xl gap-3 px-3 sm:grid-cols-3 sm:px-5">
-  <article class="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-black/5">
-    <span class="grid size-12 place-items-center rounded-2xl bg-brand text-accent transition-transform duration-300 group-hover:-rotate-6"><Truck className="size-6" /></span>
-    <h3 class="mt-5 font-display text-lg font-bold"><T k="perkFreeTitle" /></h3>
-    <p class="mt-1 text-sm text-muted"><T k="perkFreeText" /></p>
+<section id="perks" class="mx-auto mt-4 grid max-w-7xl gap-2.5 sm:mt-6 sm:gap-3 px-3 sm:grid-cols-3 sm:px-5">
+  <article class="group relative overflow-hidden flex items-start gap-4 rounded-[1.75rem] bg-white p-4 ring-1 sm:block sm:p-6 ring-black/5">
+    <span class="grid size-11 shrink-0 place-items-center sm:size-12 rounded-2xl bg-brand text-accent transition-transform duration-300 group-hover:-rotate-6"><Truck className="size-6" /></span>
+    <div>
+      <h3 class="font-display text-base font-bold sm:mt-5 sm:text-lg"><T k="perkFreeTitle" /></h3>
+      <p class="mt-1 text-sm text-muted"><T k="perkFreeText" /></p>
+    </div>
   </article>
-  <article class="group relative overflow-hidden rounded-[1.75rem] bg-accent p-6 text-accent-ink">
-    <span class="grid size-12 place-items-center rounded-2xl bg-accent-ink text-accent transition-transform duration-300 group-hover:-rotate-6"><BadgePercent className="size-6" /></span>
-    <h3 class="mt-5 font-display text-lg font-bold"><T k="perkPreTitle" /></h3>
-    <p class="mt-1 text-sm opacity-75"><T k="perkPreText" /></p>
+  <article class="group relative overflow-hidden flex items-start gap-4 rounded-[1.75rem] bg-accent p-4 text-accent-ink sm:block sm:p-6">
+    <span class="grid size-11 shrink-0 place-items-center sm:size-12 rounded-2xl bg-accent-ink text-accent transition-transform duration-300 group-hover:-rotate-6"><BadgePercent className="size-6" /></span>
+    <div>
+      <h3 class="font-display text-base font-bold sm:mt-5 sm:text-lg"><T k="perkPreTitle" /></h3>
+      <p class="mt-1 text-sm opacity-75"><T k="perkPreText" /></p>
+    </div>
     <span aria-hidden="true" class="absolute -right-4 -bottom-8 font-display text-[7rem] leading-none font-black opacity-10">−5</span>
   </article>
-  <article class="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-black/5">
-    <span class="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand transition-transform duration-300 group-hover:-rotate-6"><Scale className="size-6" /></span>
-    <h3 class="mt-5 font-display text-lg font-bold"><T k="perkBulkTitle" /></h3>
-    <p class="mt-1 text-sm text-muted"><T k="perkBulkText" /></p>
+  <article class="group relative overflow-hidden flex items-start gap-4 rounded-[1.75rem] bg-white p-4 ring-1 sm:block sm:p-6 ring-black/5">
+    <span class="grid size-11 shrink-0 place-items-center sm:size-12 rounded-2xl bg-brand-soft text-brand transition-transform duration-300 group-hover:-rotate-6"><Scale className="size-6" /></span>
+    <div>
+      <h3 class="font-display text-base font-bold sm:mt-5 sm:text-lg"><T k="perkBulkTitle" /></h3>
+      <p class="mt-1 text-sm text-muted"><T k="perkBulkText" /></p>
+    </div>
   </article>
 </section>

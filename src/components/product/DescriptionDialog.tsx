@@ -18,8 +18,8 @@ export default function DescriptionDialog() {
       {product && (
         <div className="space-y-4">
           <div className="flex items-center gap-4">
-            <div className="size-24 shrink-0 overflow-hidden rounded-3xl bg-[#f3f2ec]">
-              {product.image && <img src={product.image} alt="" className="size-full object-contain p-2 mix-blend-multiply" />}
+            <div className="size-24 shrink-0 overflow-hidden rounded-3xl bg-white ring-1 ring-black/5">
+              {product.image && <img src={product.image} alt="" className="size-full object-contain p-2" />}
             </div>
             <div className="space-y-2">
               <p className="text-sm text-muted">{secondaryName(product, locale)}</p>

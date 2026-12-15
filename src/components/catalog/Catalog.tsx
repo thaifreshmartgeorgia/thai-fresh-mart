@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { AnimatePresence, motion } from 'motion/react';
 import { Search, WifiOff } from 'lucide-react';
 import { matchesFilter, matchesQuery, type CatalogFilter } from '@/domain/product';
 import { useT } from '@/i18n/use-t';
@@ -53,7 +52,7 @@ export default function Catalog() {
 
   return (
     <div>
-      <div className="sticky top-[4.5rem] z-20 -mx-4 mb-4 flex flex-col gap-2 bg-paper/85 px-4 py-2.5 backdrop-blur-xl sm:mx-0 sm:rounded-full sm:px-2 lg:flex-row lg:items-center">
+      <div className="sticky top-[4.5rem] z-20 -mx-4 mb-4 flex flex-col gap-2 bg-paper/95 px-4 py-2.5 sm:mx-0 sm:rounded-full sm:px-2 lg:flex-row lg:items-center">
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
           <Segmented<CatalogFilter>
             id="filter"
@@ -89,7 +88,7 @@ export default function Catalog() {
       )}
 
       {catalog.status === 'loading' ? (
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <SkeletonCard key={i} />
           ))}
@@ -97,31 +96,24 @@ export default function Catalog() {
       ) : visible.length === 0 ? (
         <p className="py-16 text-center text-muted">{t('noResults')}</p>
       ) : (
-        <motion.div layout className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p, i) => (
-              <motion.div
-                key={p.key}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i, 8) * 0.04 } }}
-                exit={{ opacity: 0, scale: 0.96 }}
-              >
-                <ProductCard
-                  product={p}
-                  draft={draftOf(drafts, p)}
-                  mode={modeOf(selected, p)}
-                  inCartLocal={qtyInCart(cart, p.key, 'local')}
-                  inCartPreorder={qtyInCart(cart, p.key, 'preorder')}
-                  onStep={stepDraft}
-                  onMode={setMode}
-                  onAdd={addToCart}
-                  onDescription={openDescription}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {visible.map((p) => (
+            // content-visibility lets the browser skip drawing cards that are off screen.
+            <div key={p.key} className="animate-fade-in [contain-intrinsic-size:auto_30rem] [content-visibility:auto]">
+              <ProductCard
+                product={p}
+                draft={draftOf(drafts, p)}
+                mode={modeOf(selected, p)}
+                inCartLocal={qtyInCart(cart, p.key, 'local')}
+                inCartPreorder={qtyInCart(cart, p.key, 'preorder')}
+                onStep={stepDraft}
+                onMode={setMode}
+                onAdd={addToCart}
+                onDescription={openDescription}
+              />
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );
