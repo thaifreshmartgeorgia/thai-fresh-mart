@@ -14,7 +14,13 @@ if (typeof document !== 'undefined') {
     document.documentElement.lang = l;
     document.documentElement.dataset.lang = l;
   });
+  const root = document.documentElement;
   $siteMode.subscribe((m) => {
-    document.documentElement.dataset.mode = m;
+    if (root.dataset.mode === m) return;
+    // Switch every colour in the same frame: hover fades on buttons and cards are paused for the
+    // switch, otherwise some parts fade while others jump and the page flashes an in-between colour.
+    root.classList.add('no-transitions');
+    root.dataset.mode = m;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-transitions')));
   });
 }
