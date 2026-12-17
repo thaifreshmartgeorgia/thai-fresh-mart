@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="products"><div id="editor" class="panel hidden"><h3 id="editorTitle">Product</h3><input id="pid" type="hidden">
 <div class="grid"><div><label>English name</label><input id="en"></div><div><label>Georgian name</label><input id="ka"></div>
 <div><label>Price (GEL/kg)</label><input id="price" type="number" min="0" step="0.01"></div>
-<div><label>Category</label><select id="category"><option value="vegetable">Vegetable</option><option value="fruit">Fruit</option></select></div>
+<div><label>Category</label><select id="category"><option value="vegetable">ბოსტნეული / Vegetable</option><option value="fruit">ხილი / Fruit</option><option value="culinary">ხილი კულინარიისთვის / Fruit for cooking</option></select></div>
 <div><label>Status</label><select id="status"><option value="AVAILABLE">მარაგშია / In stock</option><option value="OUT OF STOCK">არ არის მარაგში / Out of stock</option></select></div>
 <div><label>Display order</label><input id="sortOrder" type="number"></div>
 <div><label>აღწერა ქართულად</label><textarea id="descriptionKa" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
@@ -39,6 +39,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 let token='',role='',products=[],imageUrl='';const CLIENT_ID='509706176623-7rnv6ndp8bjcgql4pfekj5qrc2ebqm9d.apps.googleusercontent.com';
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwW-fpZksfTJi7XUNVYrDkQ-gEEhI_vBIVtE11UJUR8iwViNM6Lco_fUFY3qAhReVrdiQ/exec';
 let requestCounter=0;
+// These fruits were "for cooking" before the category existed. Keep in sync with src/data/raw-product.ts.
+const LEGACY_CULINARY=['Green Mango','Khiew Chavoey Mango','Green Papaya','Young Tamarind','Hog Plum'];
+const CATEGORY_LABELS={vegetable:'ბოსტნეული',fruit:'ხილი',culinary:'ხილი კულინარიისთვის'};
+function categoryOf(p){const c=String(p.category||'').trim().toLowerCase();
+ if(c==='culinary'||(c==='fruit'&&LEGACY_CULINARY.includes(p.en)))return 'culinary';
+ return c==='fruit'||c==='fresh-fruit'?'fruit':'vegetable';}
+function categoryToSave(category,en){return category==='fruit'&&LEGACY_CULINARY.includes(en.trim())?'fresh-fruit':category;}
+// The date in the ID is what makes the site show a product as NEW for 30 days.
+function newId(){const d=new Date(),two=n=>String(n).padStart(2,'0');
+ return 'TFM-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'-'+Math.random().toString(36).slice(2,8).padEnd(6,'0').toUpperCase();}
 function say(s){document.getElementById('msg').textContent=s;const a=document.getElementById('adminMsg');if(a)a.textContent=s;}
 function init(){
  google.accounts.id.initialize({client_id:CLIENT_ID,callback:credential=>{
@@ -70,14 +80,15 @@ function showTab(t){
 }
 function loadProducts(){call('listProducts',{}).then(r=>{products=r.products||[];document.getElementById('productRows').innerHTML=products.map(p=>
  `<tr><td><div class="product">${p.image?`<img src="${esc(p.image)}" alt="">`:''}<div><b>${esc(p.en)}</b><br><span class="muted">${esc(p.ka)}</span></div></div></td>
- <td>${Number(p.price).toFixed(2)}</td><td>${esc(p.category)}</td><td>${p.status==='AVAILABLE'?'მარაგშია':'არ არის მარაგში'}</td><td>${p.active?'Yes':'No'}</td>
+ <td>${Number(p.price).toFixed(2)}</td><td>${CATEGORY_LABELS[categoryOf(p)]}</td><td>${p.status==='AVAILABLE'?'მარაგშია':'არ არის მარაგში'}</td><td>${p.active?'Yes':'No'}</td>
  <td><div class="actions"><button class="secondary" onclick="editProduct('${esc(p.id)}')">Edit</button><button class="danger" onclick="removeProduct('${esc(p.id)}')">Delete</button></div></td></tr>`).join('');
  }).catch(e=>say(e.message));}
-function newProduct(){fill({id:'',en:'',ka:'',price:'',category:'vegetable',status:'OUT OF STOCK',active:true,image:'',sortOrder:products.length+1});}
+function newProduct(){fill({id:newId(),en:'',ka:'',price:'',category:'vegetable',status:'OUT OF STOCK',active:true,image:'',sortOrder:products.length+1});}
 function editProduct(id){fill(products.find(p=>p.id===id)||{});}
 function fill(p){
  document.getElementById('editor').classList.remove('hidden');
  ['id','en','ka','price','category','status','sortOrder'].forEach(k=>document.getElementById(k==='id'?'pid':k).value=p[k]??'');
+ document.getElementById('category').value=categoryOf(p);
  document.getElementById('status').value=p.status==='AVAILABLE'?'AVAILABLE':'OUT OF STOCK';
  document.getElementById('descriptionKa').value=p.descriptionKa||'';document.getElementById('descriptionEn').value=p.descriptionEn||'';
  document.getElementById('active').checked=p.active!==false;imageUrl=p.image||'';
@@ -95,7 +106,7 @@ async function saveProduct(){
    const up=await call('uploadImage',{name:file.name,mimeType:file.type,data});imageUrl=up.url;
   }
   const p={id:document.getElementById('pid').value,en:document.getElementById('en').value,ka:document.getElementById('ka').value,
-   price:document.getElementById('price').value,category:document.getElementById('category').value,status:document.getElementById('status').value,
+   price:document.getElementById('price').value,category:categoryToSave(document.getElementById('category').value,document.getElementById('en').value),status:document.getElementById('status').value,
    active:document.getElementById('active').checked,image:imageUrl,sortOrder:document.getElementById('sortOrder').value,
    descriptionKa:document.getElementById('descriptionKa').value,descriptionEn:document.getElementById('descriptionEn').value};
   await call('saveProduct',p);say('Product saved.');closeEditor();loadProducts();

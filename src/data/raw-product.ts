@@ -16,6 +16,26 @@ export interface RawProduct {
   descriptionEn?: string;
 }
 
+/**
+ * Category values written by Admin: vegetable, fruit, culinary, fresh-fruit.
+ * These fruits were culinary before Admin had that option, so a plain "fruit" still means culinary
+ * for them; Admin saves "fresh-fruit" when one of them is moved to ordinary fruit.
+ * Keep in sync with LEGACY_CULINARY in public/Admin.html.
+ */
+const LEGACY_CULINARY = new Set(['Green Mango', 'Khiew Chavoey Mango', 'Green Papaya', 'Young Tamarind', 'Hog Plum']);
+
+function parseCategory(raw: string | undefined, en: string): Pick<Product, 'category' | 'culinary'> {
+  const value = String(raw ?? '').trim().toLowerCase();
+  const culinary = value === 'culinary' || (value === 'fruit' && LEGACY_CULINARY.has(en));
+  return { category: culinary || value === 'fruit' || value === 'fresh-fruit' ? 'fruit' : 'vegetable', culinary };
+}
+
+/** Admin puts the creation date in the ID of new products: TFM-YYYYMMDD-XXXXXX. */
+function parseAddedAt(id: string): number | null {
+  const m = /^TFM-(\d{4})(\d{2})(\d{2})-/.exec(id);
+  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+
 function resolveImage(image: string, fallbackImage: string | undefined): string {
   const img = image.trim();
   // Old sheet rows may point at a folder that never existed (images/fruits/...).
@@ -35,7 +55,8 @@ export function toProduct(raw: RawProduct, index: number, fallbackImageFor: (en:
     ka,
     price: Number(String(raw.price ?? 0).replace(/[^0-9.-]/g, '')) || 0,
     image: resolveImage(String(raw.image ?? ''), fallbackImageFor(en)),
-    category: String(raw.category ?? '').toLowerCase() === 'fruit' ? 'fruit' : 'vegetable',
+    ...parseCategory(raw.category, en),
+    addedAt: parseAddedAt(String(raw.id ?? '')),
     inStock: String(raw.status ?? '').toUpperCase() === 'AVAILABLE',
     descriptionKa: String(raw.descriptionKa ?? ''),
     descriptionEn: String(raw.descriptionEn ?? ''),

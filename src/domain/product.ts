@@ -3,7 +3,7 @@
 export type Locale = 'ka' | 'en';
 export type Category = 'vegetable' | 'fruit';
 export type PurchaseMode = 'local' | 'preorder';
-export type CatalogFilter = 'all' | 'fruit' | 'vegetable' | 'culinary';
+export type CatalogFilter = 'all' | 'new' | 'fruit' | 'vegetable' | 'culinary';
 
 export interface Product {
   /** Stable key used by the cart and the order payload (the English name, as before). */
@@ -15,6 +15,10 @@ export interface Product {
   price: number;
   image: string;
   category: Category;
+  /** Fruit mainly used for cooking: listed under fruit and under its own filter. */
+  culinary: boolean;
+  /** When it was added in Admin (ms), or null for products older than this feature. */
+  addedAt: number | null;
   /** Only two states exist: in stock, or out of stock (pre-order only). */
   inStock: boolean;
   descriptionKa: string;
@@ -22,25 +26,21 @@ export interface Product {
   sortOrder: number;
 }
 
-/** Fruits that are mainly used for cooking get their own filter. */
-const CULINARY_FRUITS = new Set([
-  'Green Mango',
-  'Khiew Chavoey Mango',
-  'Green Papaya',
-  'Young Tamarind',
-  'Hog Plum',
-]);
+/** A product counts as new for this long after it was added in Admin. */
+const NEW_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
-export const isCulinary = (p: Product) => CULINARY_FRUITS.has(p.en);
+export const isNew = (p: Product, now = Date.now()) => p.addedAt !== null && now - p.addedAt < NEW_FOR_MS;
 
 export function matchesFilter(p: Product, filter: CatalogFilter): boolean {
   switch (filter) {
+    case 'new':
+      return isNew(p);
     case 'fruit':
       return p.category === 'fruit';
     case 'vegetable':
       return p.category === 'vegetable';
     case 'culinary':
-      return isCulinary(p);
+      return p.culinary;
     default:
       return true;
   }

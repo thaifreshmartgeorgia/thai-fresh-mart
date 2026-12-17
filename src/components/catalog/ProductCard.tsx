@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Info, ShoppingBag } from 'lucide-react';
-import { displayName, secondaryName, type Product, type PurchaseMode } from '@/domain/product';
+import { displayName, isNew, secondaryName, type Product, type PurchaseMode } from '@/domain/product';
 import { formatGel, unitPrice } from '@/domain/pricing';
 import { GRAM_STEP, KG_STEP, splitKg } from '@/domain/quantity';
 import { useT } from '@/i18n/use-t';
@@ -57,6 +57,9 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
           <Info className="size-4" /> <span className="hidden @[15rem]:inline">{t('description')}</span>
         </button>
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
+          {isNew(p) && (
+            <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white shadow">{t('filterNew')}</span>
+          )}
           <AnimatePresence>
             {chips.map((c) => (
               <motion.span

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { Search, WifiOff } from 'lucide-react';
-import { matchesFilter, matchesQuery, type CatalogFilter } from '@/domain/product';
+import { isNew, matchesFilter, matchesQuery, type CatalogFilter } from '@/domain/product';
 import { useT } from '@/i18n/use-t';
 import type { MessageKey } from '@/i18n/dictionary';
 import { $catalog, loadCatalog } from '@/stores/catalog';
@@ -12,6 +12,7 @@ import { ProductCard } from './ProductCard';
 
 const FILTERS: { value: CatalogFilter; key: MessageKey }[] = [
   { value: 'all', key: 'filterAll' },
+  { value: 'new', key: 'filterNew' },
   { value: 'fruit', key: 'filterFruit' },
   { value: 'vegetable', key: 'filterVeg' },
   { value: 'culinary', key: 'filterCulinary' },
@@ -50,6 +51,9 @@ export default function Catalog() {
     [catalog.products, filter, query],
   );
 
+  // The NEW filter only appears while there is something new to show.
+  const hasNew = useMemo(() => catalog.products.some((p) => isNew(p)), [catalog.products]);
+
   return (
     <div>
       <div className="sticky top-[4.5rem] z-20 -mx-4 mb-4 flex flex-col gap-2 bg-paper/95 px-4 py-2.5 sm:mx-0 sm:rounded-full sm:px-2 lg:flex-row lg:items-center">
@@ -61,7 +65,15 @@ export default function Catalog() {
             onChange={setFilter}
             tone="light"
             className="w-max"
-            options={FILTERS.map((f) => ({ value: f.value, label: t(f.key) }))}
+            options={FILTERS.filter((f) => f.value !== 'new' || hasNew).map((f) => ({
+              value: f.value,
+              label:
+                f.value === 'new' ? (
+                  <span className={filter === 'new' ? undefined : 'text-red-600'}>{t(f.key)}</span>
+                ) : (
+                  t(f.key)
+                ),
+            }))}
           />
         </div>
         <label className="relative flex-1">
