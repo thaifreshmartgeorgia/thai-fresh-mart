@@ -22,7 +22,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="products"><div id="editor" class="panel hidden"><h3 id="editorTitle">Product</h3><input id="pid" type="hidden">
 <div class="grid"><div><label>English name</label><input id="en"></div><div><label>Georgian name</label><input id="ka"></div>
 <div><label>Price (GEL/kg)</label><input id="price" type="number" min="0" step="0.01"></div>
-<div><label>Category</label><select id="category"><option value="vegetable">ბოსტნეული / Vegetable</option><option value="fruit">ხილი / Fruit</option><option value="culinary">ხილი + კულინარია / Fruit + cooking</option></select></div>
+<div><label>Category</label><select id="category" onchange="syncCulinary()"><option value="vegetable">ბოსტნეული / Vegetable</option><option value="fruit">ხილი / Fruit</option></select>
+<label id="culinaryRow" style="color:#183a32;font-size:13px;margin-top:8px;cursor:pointer"><input id="culinary" type="checkbox" style="width:auto"> გამოიყენება კულინარიაშიც / Also for cooking</label></div>
 <div><label>Status</label><select id="status"><option value="AVAILABLE">მარაგშია / In stock</option><option value="OUT OF STOCK">არ არის მარაგში / Out of stock</option></select></div>
 <div><label>Display order</label><input id="sortOrder" type="number"></div>
 <div><label>აღწერა ქართულად</label><textarea id="descriptionKa" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
@@ -45,7 +46,13 @@ const CATEGORY_LABELS={vegetable:'ბოსტნეული',fruit:'ხილ�
 function categoryOf(p){const c=String(p.category||'').trim().toLowerCase();
  if(c==='culinary'||(c==='fruit'&&LEGACY_CULINARY.includes(p.en)))return 'culinary';
  return c==='fruit'||c==='fresh-fruit'?'fruit':'vegetable';}
-function categoryToSave(category,en){return category==='fruit'&&LEGACY_CULINARY.includes(en.trim())?'fresh-fruit':category;}
+// Category + checkbox are stored together in the sheet's Category column.
+function categoryToSave(category,culinary,en){
+ if(category!=='fruit')return category;
+ if(culinary)return 'culinary';
+ return LEGACY_CULINARY.includes(en.trim())?'fresh-fruit':'fruit';}
+// The checkbox only applies to fruit.
+function syncCulinary(){document.getElementById('culinaryRow').classList.toggle('hidden',document.getElementById('category').value!=='fruit');}
 // The date in the ID is what makes the site show a product as NEW for 30 days.
 function newId(){const d=new Date(),two=n=>String(n).padStart(2,'0');
  return 'TFM-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'-'+Math.random().toString(36).slice(2,8).padEnd(6,'0').toUpperCase();}
@@ -88,7 +95,8 @@ function editProduct(id){fill(products.find(p=>p.id===id)||{});}
 function fill(p){
  document.getElementById('editor').classList.remove('hidden');
  ['id','en','ka','price','category','status','sortOrder'].forEach(k=>document.getElementById(k==='id'?'pid':k).value=p[k]??'');
- document.getElementById('category').value=categoryOf(p);
+ const cat=categoryOf(p);document.getElementById('category').value=cat==='vegetable'?'vegetable':'fruit';
+ document.getElementById('culinary').checked=cat==='culinary';syncCulinary();
  document.getElementById('status').value=p.status==='AVAILABLE'?'AVAILABLE':'OUT OF STOCK';
  document.getElementById('descriptionKa').value=p.descriptionKa||'';document.getElementById('descriptionEn').value=p.descriptionEn||'';
  document.getElementById('active').checked=p.active!==false;imageUrl=p.image||'';
@@ -106,7 +114,7 @@ async function saveProduct(){
    const up=await call('uploadImage',{name:file.name,mimeType:file.type,data});imageUrl=up.url;
   }
   const p={id:document.getElementById('pid').value,en:document.getElementById('en').value,ka:document.getElementById('ka').value,
-   price:document.getElementById('price').value,category:categoryToSave(document.getElementById('category').value,document.getElementById('en').value),status:document.getElementById('status').value,
+   price:document.getElementById('price').value,category:categoryToSave(document.getElementById('category').value,document.getElementById('culinary').checked,document.getElementById('en').value),status:document.getElementById('status').value,
    active:document.getElementById('active').checked,image:imageUrl,sortOrder:document.getElementById('sortOrder').value,
    descriptionKa:document.getElementById('descriptionKa').value,descriptionEn:document.getElementById('descriptionEn').value};
   await call('saveProduct',p);say('Product saved.');closeEditor();loadProducts();
