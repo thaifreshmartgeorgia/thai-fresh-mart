@@ -12,10 +12,11 @@ import { Button } from '@/components/ui/Button';
 import { Segmented } from '@/components/ui/Segmented';
 import { LoginScreen } from './LoginScreen';
 import { OrderList } from './OrderList';
+import { Overview } from './Overview';
 import { ProductEditor } from './ProductEditor';
 import { ProductList } from './ProductList';
 
-type Tab = 'products' | 'orders';
+type Tab = 'products' | 'orders' | 'stats';
 const iconButton =
   'grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition hover:bg-white/20';
 
@@ -80,10 +81,11 @@ export default function AdminApp() {
           label={t('welcome')}
           value={tab}
           onChange={setTab}
-          className="order-last w-full sm:order-none sm:w-auto"
+          className="order-last w-full max-[380px]:[&_button]:px-2 sm:order-none sm:w-auto"
           options={[
             { value: 'products', label: t('products') },
             { value: 'orders', label: t('orders') },
+            { value: 'stats', label: t('stats') },
           ]}
         />
         <div className="ml-auto flex items-center gap-2">
@@ -121,6 +123,8 @@ export default function AdminApp() {
           )
         ) : tab === 'products' ? (
           <ProductList products={products ?? []} onEdit={setEditing} onAdd={() => setEditing('new')} />
+        ) : tab === 'stats' ? (
+          <Overview orders={orders ?? []} />
         ) : (
           <OrderList orders={orders ?? []} onStatus={changeOrderStatus} />
         )}

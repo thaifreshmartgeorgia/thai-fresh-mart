@@ -4,7 +4,7 @@ import { formatGel } from '@/domain/pricing';
 import { useAdminT } from '@/i18n/admin-dictionary';
 import { cn } from '@/lib/cn';
 
-const COLORS: Record<OrderStatus, string> = {
+export const STATUS_COLORS: Record<OrderStatus, string> = {
   New: 'bg-accent text-accent-ink',
   Processing: 'bg-amber-100 text-amber-800',
   Confirmed: 'bg-sky-100 text-sky-800',
@@ -33,7 +33,7 @@ export function OrderList({ orders, onStatus }: { orders: AdminOrder[]; onStatus
               value={o.status}
               onChange={(e) => onStatus(o, e.target.value as OrderStatus)}
               aria-label={o.invoice}
-              className={cn('h-10 cursor-pointer rounded-full px-3 text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:text-xs', COLORS[o.status] ?? COLORS.Cancelled)}
+              className={cn('h-10 cursor-pointer rounded-full px-3 text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:text-xs', STATUS_COLORS[o.status] ?? STATUS_COLORS.Cancelled)}
             >
               {ORDER_STATUSES.map((s) => (
                 <option key={s} value={s}>{t(s)}</option>
