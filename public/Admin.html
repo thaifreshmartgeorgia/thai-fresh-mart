@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="products"><div id="editor" class="panel hidden"><h3 id="editorTitle">Product</h3><input id="pid" type="hidden">
 <div class="grid"><div><label>English name</label><input id="en"></div><div><label>Georgian name</label><input id="ka"></div>
 <div><label>Price (GEL/kg)</label><input id="price" type="number" min="0" step="0.01"></div>
-<div><label>Category</label><select id="category"><option value="vegetable">ბოსტნეული / Vegetable</option><option value="fruit">ხილი / Fruit</option><option value="culinary">ხილი კულინარიისთვის / Fruit for cooking</option></select></div>
+<div><label>Category</label><select id="category"><option value="vegetable">ბოსტნეული / Vegetable</option><option value="fruit">ხილი / Fruit</option><option value="culinary">ხილი + კულინარია / Fruit + cooking</option></select></div>
 <div><label>Status</label><select id="status"><option value="AVAILABLE">მარაგშია / In stock</option><option value="OUT OF STOCK">არ არის მარაგში / Out of stock</option></select></div>
 <div><label>Display order</label><input id="sortOrder" type="number"></div>
 <div><label>აღწერა ქართულად</label><textarea id="descriptionKa" rows="4" style="width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial"></textarea></div>
@@ -41,7 +41,7 @@ const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwW-fpZksfTJi7XUNVYrDk
 let requestCounter=0;
 // These fruits were "for cooking" before the category existed. Keep in sync with src/data/raw-product.ts.
 const LEGACY_CULINARY=['Green Mango','Khiew Chavoey Mango','Green Papaya','Young Tamarind','Hog Plum'];
-const CATEGORY_LABELS={vegetable:'ბოსტნეული',fruit:'ხილი',culinary:'ხილი კულინარიისთვის'};
+const CATEGORY_LABELS={vegetable:'ბოსტნეული',fruit:'ხილი',culinary:'ხილი + კულინარია'};
 function categoryOf(p){const c=String(p.category||'').trim().toLowerCase();
  if(c==='culinary'||(c==='fruit'&&LEGACY_CULINARY.includes(p.en)))return 'culinary';
  return c==='fruit'||c==='fresh-fruit'?'fruit':'vegetable';}
