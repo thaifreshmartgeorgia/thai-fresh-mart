@@ -5,6 +5,12 @@ export type Category = 'vegetable' | 'fruit';
 export type PurchaseMode = 'local' | 'preorder';
 export type CatalogFilter = 'all' | 'new' | 'fruit' | 'vegetable' | 'culinary';
 
+/** Shop owner's own explanation of why a product is switched off. */
+export interface UnavailableNote {
+  ka: string;
+  en: string;
+}
+
 export interface Product {
   /** Stable key used by the cart and the order payload (the English name, as before). */
   key: string;
@@ -21,6 +27,8 @@ export interface Product {
   addedAt: number | null;
   /** Only two states exist: in stock, or out of stock (pre-order only). */
   inStock: boolean;
+  /** Switched off in Admin: shown greyed out with this note and cannot be ordered. */
+  unavailable: UnavailableNote | null;
   descriptionKa: string;
   descriptionEn: string;
   sortOrder: number;

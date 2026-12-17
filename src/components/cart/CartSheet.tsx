@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, Ban, ShoppingBag, Trash2 } from 'lucide-react';
 import { displayName } from '@/domain/product';
 import { formatGel } from '@/domain/pricing';
 import { GRAM_STEP, KG_STEP, splitKg } from '@/domain/quantity';
 import { useT } from '@/i18n/use-t';
 import { loadCatalog } from '@/stores/catalog';
-import { $cartLines, $cartSummary, changeLineMode, removeFromCart, stepCartQty } from '@/stores/cart';
+import { $cartLines, $cartSummary, $cartUnavailable, changeLineMode, removeFromCart, stepCartQty } from '@/stores/cart';
 import { $cartOpen, closeCart, openCart } from '@/stores/ui';
 import { Overlay } from '@/components/ui/Overlay';
 import { Stepper } from '@/components/ui/Stepper';
@@ -18,6 +18,7 @@ export default function CartSheet() {
   const { t, locale } = useT();
   const open = useStore($cartOpen);
   const lines = useStore($cartLines);
+  const unavailable = useStore($cartUnavailable);
   const { count, totalKg, totalGel } = useStore($cartSummary);
 
   // The cart needs product data even if the catalogue island has not mounted yet.
@@ -71,6 +72,15 @@ export default function CartSheet() {
           </span>
         }
       >
+        {unavailable.map((p) => (
+          <p key={p.key} className="mb-2.5 flex items-center gap-2 rounded-2xl bg-black/5 px-4 py-3 text-sm text-ink/60">
+            <Ban className="size-4 shrink-0" aria-hidden />
+            <span>
+              <b>{displayName(p, locale)}</b> — {p.unavailable?.[locale]}
+            </span>
+          </p>
+        ))}
+
         {lines.length === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-center">
             <div className="grid size-16 place-items-center rounded-full bg-brand-soft text-brand">

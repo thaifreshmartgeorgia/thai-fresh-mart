@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://thaifreshmartgeorgia.github.io',
   base: '/thai-fresh-mart',
+  // Emit Admin.html (not Admin/index.html), so the admin address stays the same.
+  build: { format: 'file' },
   integrations: [react()],
   vite: { plugins: [tailwindcss()] },
 });

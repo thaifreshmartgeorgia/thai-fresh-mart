@@ -23,7 +23,7 @@ export default function DescriptionDialog() {
             </div>
             <div className="space-y-2">
               <p className="text-sm text-muted">{secondaryName(product, locale)}</p>
-              <StockBadge inStock={product.inStock} />
+              <StockBadge product={product} />
             </div>
           </div>
           <p className="leading-relaxed whitespace-pre-wrap text-ink/80">{description(product, locale) || t('noDescription')}</p>

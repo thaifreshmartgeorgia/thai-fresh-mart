@@ -4,7 +4,7 @@ import { FALLBACK_PRODUCTS } from './fallback-products';
 import { toProduct, type RawProduct } from './raw-product';
 
 const fallbackImages = new Map(FALLBACK_PRODUCTS.map((p) => [String(p.en).toLowerCase(), p.image]));
-const fallbackImageFor = (en: string) => fallbackImages.get(en.toLowerCase());
+export const fallbackImageFor = (en: string) => fallbackImages.get(en.toLowerCase());
 
 function normalize(list: RawProduct[]): Product[] {
   return list

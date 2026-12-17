@@ -8,10 +8,13 @@ import { withBase } from '@/lib/url';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search engines. */
+  noindex?: boolean;
 }
 const {
   title = `${SITE.name} — აზიური ბოსტნეული და ტროპიკული ხილი`,
   description = 'შერჩეული ახალი აზიური ბოსტნეული და ტროპიკული ხილი თქვენი ბიზნესისთვის — THAI FRESH MART.',
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -20,6 +23,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0f3d2e" />
     <meta property="og:title" content={title} />

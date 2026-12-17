@@ -13,10 +13,12 @@ interface OverlayProps {
   variant: 'sheet' | 'dialog';
   children: ReactNode;
   footer?: ReactNode;
+  /** Extra classes for the panel, e.g. a wider sheet. */
+  className?: string;
 }
 
 /** Accessible modal surface: Esc to close, scroll lock, focus moves inside. */
-export function Overlay({ open, onClose, title, closeLabel, variant, children, footer }: OverlayProps) {
+export function Overlay({ open, onClose, title, closeLabel, variant, children, footer, className }: OverlayProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,6 +62,7 @@ export function Overlay({ open, onClose, title, closeLabel, variant, children, f
               isSheet
                 ? 'h-full w-full max-w-md sm:rounded-l-[2rem]'
                 : 'max-h-[85vh] w-full max-w-lg rounded-[2rem]',
+              className,
             )}
             initial={isSheet ? { x: '100%' } : { opacity: 0, scale: 0.94, y: 12 }}
             animate={isSheet ? { x: 0 } : { opacity: 1, scale: 1, y: 0 }}

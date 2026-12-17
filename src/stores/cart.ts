@@ -56,12 +56,19 @@ export const $cartLines = computed([$cart, $productsByKey], (cart, byKey): CartL
   Object.entries(cart).flatMap(([id, item]) => {
     const product = byKey.get(item.key);
     const qty = roundKg(item.qty);
-    if (!product || qty <= 0) return [];
+    // Switched-off products cannot be ordered; the cart lists them separately ($cartUnavailable).
+    if (!product || qty <= 0 || product.unavailable) return [];
     // A local-purchase line whose product has since sold out is shown and priced as a pre-order.
     const mode = resolveMode(product, item.mode);
     return [{ id, product, qty, mode, unitPrice: unitPrice(product, qty, mode), total: lineTotal(product, qty, mode) }];
   }),
 );
+
+/** Products in the cart that have been switched off since they were added. */
+export const $cartUnavailable = computed([$cart, $productsByKey], (cart, byKey) => {
+  const products = new Set(Object.values(cart).map((item) => byKey.get(item.key)));
+  return [...products].filter((p): p is Product => !!p?.unavailable);
+});
 
 export const $cartSummary = computed($cartLines, (lines) => ({
   count: lines.length,
