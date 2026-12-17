@@ -71,7 +71,6 @@ export function ProductList({ products, onEdit, onAdd }: Props) {
         <ul className="grid gap-2 lg:grid-cols-2">
           {visible.map((p) => {
             const s = stateOf(p);
-            const faded = s === 'off' || s === 'hidden';
             const [name, second] = locale === 'ka' ? [p.ka, p.en] : [p.en, p.ka];
             const note = s === 'off' ? parseStatus(p.status).unavailable?.[locale] : '';
             return (
@@ -83,7 +82,7 @@ export function ProductList({ products, onEdit, onAdd }: Props) {
                 >
                   <span className="size-16 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
                     {imageOf(p) && (
-                      <img src={imageOf(p)} alt="" loading="lazy" className={cn('size-full object-contain p-1', faded && 'opacity-40 grayscale')} />
+                      <img src={imageOf(p)} alt="" loading="lazy" className={cn('size-full object-contain p-1', s === 'off' && 'opacity-70 saturate-[0.65]', s === 'hidden' && 'opacity-40 grayscale')} />
                     )}
                   </span>
                   <span className="min-w-0 flex-1">

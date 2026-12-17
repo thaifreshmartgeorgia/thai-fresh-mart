@@ -41,7 +41,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
       className={cn(
         '@container group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] p-2 ring-1 ring-black/5',
         off
-          ? 'bg-white/55'
+          ? 'bg-white/75'
           : 'bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,61,46,0.35)]',
       )}
     >
@@ -54,7 +54,7 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
             decoding="async"
             className={cn(
               'size-full object-contain p-3',
-              off ? 'opacity-35 grayscale' : 'transition-transform duration-500 ease-out group-hover:scale-110',
+              off ? 'opacity-70 saturate-[0.65]' : 'transition-transform duration-500 ease-out group-hover:scale-110',
             )}
             onError={(e) => (e.currentTarget.style.opacity = '0.2')}
           />
@@ -93,12 +93,12 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 px-2 pt-3 pb-1.5">
-        <div className={cn(off && 'opacity-45')}>
+        <div className={cn(off && 'opacity-70')}>
           <p className="truncate text-xs font-medium tracking-wide text-muted">{secondaryName(p, locale)}</p>
           <h3 className="font-display text-base leading-tight font-bold text-ink line-clamp-2 @[18rem]:text-[17px]">{name}</h3>
         </div>
 
-        <div className={cn('flex items-end justify-between gap-2', off && 'opacity-45 grayscale')}>
+        <div className={cn('flex items-end justify-between gap-2', off && 'opacity-70')}>
           <p className="flex flex-wrap items-baseline gap-x-1.5">
             <span className="font-display text-xl font-extrabold text-brand @[18rem]:text-[22px] tabular-nums">{formatGel(off ? p.price : price)}</span>
             {discounted && !off && <span className="text-xs text-muted line-through tabular-nums">{formatGel(p.price)}</span>}
