@@ -28,13 +28,13 @@ export const ProductCard = memo(function ProductCard({ product: p, draft, mode, 
   const name = displayName(p, locale);
   const inCart = mode === 'local' ? inCartLocal : inCartPreorder;
   const price = unitPrice(p, inCart > 0 ? inCart : draft, mode);
+  const off = p.unavailable;
   const chips = [
     { mode: 'local' as const, qty: inCartLocal, label: t('modeLocal') },
     { mode: 'preorder' as const, qty: inCartPreorder, label: t('modePreorder') },
-  ].filter((c) => c.qty > 0);
+  ].filter((c) => c.qty > 0 && !off);
   const discounted = price < p.price;
   const { kg, g } = splitKg(draft);
-  const off = p.unavailable;
 
   return (
     <article
